@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan - [Nama Pria] & [Nama Wanita]</title>
+    <!-- Font Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8c6d46;
+            --bg-light: #fdfbf7;
+            --text-dark: #333333;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            text-align: center;
+            overflow-x: hidden;
+        }
+        /* Sampul Undangan (Cover) */
+        #cover {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1080&q=80') center/cover;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 999;
+            transition: transform 0.8s ease-in-out;
+        }
+        #cover.hide {
+            transform: translateY(-100%);
+        }
+        .script-font {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: #e6c89c;
+            margin: 10px 0;
+        }
+        .guest-box {
+            margin: 25px 0;
+            padding: 15px 30px;
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
+        }
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            background-color: #705535;
+        }
+        /* Konten Utama */
+        section {
+            padding: 60px 20px;
+            max-width: 700px;
+            margin: auto;
+        }
+        .card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            border-top: 4px solid var(--primary);
+        }
+        h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        .couple-name {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-top: 15px;
+        }
+        .divider {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin: 15px 0;
+        }
+        .event-box {
+            margin: 20px 0;
+            padding: 20px;
+            background: var(--bg-light);
+            border-radius: 10px;
+        }
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 25px 15px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SAMPUL DEPAN -->
+    <div id="cover">
+        <p style="letter-spacing: 2px; font-size: 0.9rem;">THE WEDDING OF</p>
+        <h1 class="script-font">[Nama Pria] & [Nama Wanita]</h1>
+        <p>[Hari, Tanggal Bulan Tahun]</p>
+
+        <div class="guest-box">
+            <p style="font-size: 0.85rem;">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+            <h3 id="guest-name" style="margin-top: 5px; font-size: 1.3rem;">Tamu Undangan</h3>
+        </div>
+
+        <button class="btn" onclick="openInvitation()">Buka Undangan</button>
+    </div>
+
+    <!-- KONTEN UNDANGAN -->
+    <main>
+        <!-- Salam & Mempelai -->
+        <section>
+            <div class="card">
+                <h2>Assalamu'alaikum Wr. Wb.</h2>
+                <p style="font-size: 0.95rem; line-height: 1.6; margin-bottom: 25px;">
+                    Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:
+                </p>
+
+                <div class="couple-name">[Nama Lengkap Mempelai Pria]</div>
+                <p style="font-size: 0.85rem;">Putra dari Bapak [Nama Ayah Pria] & Ibu [Nama Ibu Pria]</p>
+
+                <div class="divider">&amp;</div>
+
+                <div class="couple-name">[Nama Lengkap Mempelai Wanita]</div>
+                <p style="font-size: 0.85rem;">Putri dari Bapak [Nama Ayah Wanita] & Ibu [Nama Ibu Wanita]</p>
+            </div>
+
+            <!-- Waktu & Tempat -->
+            <div class="card">
+                <h2>Waktu &amp; Tempat</h2>
+                
+                <div class="event-box">
+                    <h3 style="color: var(--primary);">Akad Nikah</h3>
+                    <p style="margin-top: 8px; font-weight: 600;">[Hari, Tanggal Bulan Tahun]</p>
+                    <p>Pukul 08.00 - 10.00 WIB</p>
+                </div>
+
+                <div class="event-box">
+                    <h3 style="color: var(--primary);">Resepsi Pernikahan</h3>
+                    <p style="margin-top: 8px; font-weight: 600;">[Hari, Tanggal Bulan Tahun]</p>
+                    <p>Pukul 11.00 - 14.00 WIB</p>
+                </div>
+
+                <p style="margin-top: 20px; font-weight: 600;">[Nama Gedung / Lokasi Acara]</p>
+                <p style="font-size: 0.9rem; margin-bottom: 15px;">[Alamat Lengkap Lokasi Acara]</p>
+
+                <!-- Ganti link href di bawah dengan link Google Maps lokasi Anda -->
+                <a href="https://maps.google.com" target="_blank" class="btn">Buka Google Maps</a>
+            </div>
+
+            <!-- Penutup -->
+            <div class="card">
+                <h2>Terima Kasih</h2>
+                <p style="font-size: 0.95rem; line-height: 1.6;">
+                    Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kedua mempelai.
+                </p>
+                <p style="margin-top: 20px; font-weight: 600;">Wassalamu'alaikum Wr. Wb.</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>Kami yang berbahagia,</p>
+            <p style="font-weight: 600; margin-top: 5px;">[Nama Pria] &amp; [Nama Wanita]</p>
+        </footer>
+    </main>
+
+    <script>
+        // Fungsi membuka sampul undangan
+        function openInvitation() {
+            document.getElementById('cover').classList.add('hide');
+        }
+
+        // Mengambil nama tamu otomatis dari parameter URL (?to=Nama+Tamu)
+        const urlParams = new URLSearchParams(window.location.search);
+        const guest = urlParams.get('to');
+        if (guest) {
+            document.getElementById('guest-name').innerText = guest;
+        }
+    </script>
+
+</body>
+</html>
