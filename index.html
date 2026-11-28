@@ -8,6 +8,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <!-- FontAwesome untuk Ikon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate.css untuk Animasi Siap Pakai -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <style>
         :root {
             --burgundy-dark: #3b0914;
@@ -37,14 +39,13 @@
             overflow-x: hidden;
         }
 
-        /* Kontainer Utama Bergaya Mobile Framed / Responsive */
         .wrapper {
             width: 100%;
             max-width: 480px;
             background-color: var(--cream);
             min-height: 100vh;
             position: relative;
-            box-shadow: 0 0 30px rgba(0,0,0,0.6);
+            box-shadow: 0 0 40px rgba(0,0,0,0.7);
             overflow: hidden;
         }
 
@@ -62,20 +63,23 @@
             padding: 30px;
             text-align: center;
             z-index: 1000;
-            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+            transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
         }
 
         #cover.hide {
             transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
         }
 
         .gold-border {
             border: 1px solid var(--gold);
             padding: 40px 20px;
             width: 100%;
-            border-radius: 8px;
-            background: rgba(59, 9, 20, 0.4);
-            backdrop-filter: blur(4px);
+            border-radius: 12px;
+            background: rgba(59, 9, 20, 0.45);
+            backdrop-filter: blur(6px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
         }
 
         .script-title {
@@ -96,10 +100,10 @@
 
         .guest-section {
             margin: 25px 0;
-            background: rgba(212, 175, 55, 0.1);
+            background: rgba(212, 175, 55, 0.12);
             border: 1px solid var(--gold);
             padding: 15px;
-            border-radius: 6px;
+            border-radius: 8px;
             width: 100%;
         }
 
@@ -113,8 +117,8 @@
             font-size: 0.9rem;
             border-radius: 30px;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(212,175,55,0.4);
-            transition: 0.3s;
+            box-shadow: 0 4px 20px rgba(212,175,55,0.5);
+            transition: all 0.4s ease;
             display: inline-flex;
             align-items: center;
             gap: 10px;
@@ -122,16 +126,25 @@
         }
 
         .btn-gold:hover {
-            transform: scale(1.05);
+            transform: scale(1.08) translateY(-2px);
+            box-shadow: 0 6px 25px rgba(212,175,55,0.7);
             background: linear-gradient(135deg, var(--gold-light), var(--gold));
         }
 
-        /* Konten Halaman-Halaman (Page 2 - 10) */
+        /* Konten Halaman & Efek Scroll Reveal */
         .page-section {
-            padding: 50px 25px;
+            padding: 60px 25px;
             text-align: center;
             border-bottom: 2px solid rgba(212, 175, 55, 0.2);
             background-color: var(--cream);
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+
+        .page-section.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         h2.section-heading {
@@ -145,6 +158,13 @@
             color: var(--gold);
             font-size: 1.2rem;
             margin-bottom: 25px;
+            animation: pulseGlow 2s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.15); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
         }
 
         /* Kartu Profil & Detail */
@@ -153,9 +173,14 @@
             border: 1px solid rgba(212, 175, 55, 0.4);
             border-radius: 12px;
             padding: 30px 20px;
-            box-shadow: 0 8px 25px rgba(59,9,20,0.06);
+            box-shadow: 0 10px 30px rgba(59,9,20,0.08);
             margin-bottom: 20px;
-            position: relative;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .card-luxury:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(59,9,20,0.12);
         }
 
         .circle-photo {
@@ -165,7 +190,12 @@
             object-fit: cover;
             border: 3px solid var(--gold);
             margin: 0 auto 15px auto;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transition: transform 0.5s ease;
+        }
+
+        .circle-photo:hover {
+            transform: rotate(5deg) scale(1.05);
         }
 
         .profile-name {
@@ -190,6 +220,16 @@
             padding: 12px 5px;
             border-radius: 8px;
             border: 1px solid var(--gold);
+            animation: floatBox 3s ease-in-out infinite;
+        }
+
+        .countdown-box:nth-child(even) {
+            animation-delay: 1.5s;
+        }
+
+        @keyframes floatBox {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
         }
 
         .countdown-number {
@@ -224,6 +264,7 @@
             position: relative;
             margin-bottom: 25px;
             padding-left: 20px;
+            animation: fadeInRight 0.8s ease both;
         }
 
         .timeline-item::before {
@@ -234,9 +275,10 @@
             border-radius: 50%;
             background: var(--burgundy);
             border: 2px solid var(--gold);
+            box-shadow: 0 0 8px var(--gold);
         }
 
-        /* Galeri Foto Grid */
+        /* Galeri Foto Grid dengan Zoom */
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -244,7 +286,7 @@
         }
 
         .gallery-item {
-            border-radius: 8px;
+            border-radius: 10px;
             overflow: hidden;
             border: 1px solid var(--gold);
             height: 150px;
@@ -254,11 +296,12 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: 0.3s;
+            transition: transform 0.5s ease, filter 0.3s ease;
         }
 
         .gallery-item img:hover {
-            transform: scale(1.1);
+            transform: scale(1.12);
+            filter: brightness(1.1);
         }
 
         /* Form RSVP & Ucapan */
@@ -270,6 +313,13 @@
             border-radius: 6px;
             background: #fff;
             font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 8px rgba(212,175,55,0.3);
         }
 
         .comment-box {
@@ -279,34 +329,40 @@
             border-radius: 8px;
             margin-bottom: 10px;
             text-align: left;
+            animation: fadeInUp 0.5s ease;
         }
 
         /* Musik Control Tombol Mengambang */
         #music-control {
             position: fixed;
-            bottom: 20px;
-            right: 20px;
+            bottom: 25px;
+            right: 25px;
             background: var(--burgundy);
             color: var(--gold);
             border: 2px solid var(--gold);
-            width: 45px; height: 45px;
+            width: 50px; height: 50px;
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
             cursor: pointer;
-            z-index: 99;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-            animation: rotateVinyl 4s linear infinite paused;
+            z-index: 999;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            animation: rotateVinyl 4s linear infinite paused, floatMusic 3s ease-in-out infinite;
         }
 
         #music-control.playing {
-            animation-play-state: running;
+            animation-play-state: running, running;
         }
 
         @keyframes rotateVinyl {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
+        }
+
+        @keyframes floatMusic {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
         }
 
         footer {
@@ -323,19 +379,18 @@
     <div class="wrapper">
 
         <!-- AUDIO LATAR BELAKANG -->
-        <!-- Ganti link audio.mp3 dengan tautan file musik instrumen pilihan Anda -->
         <audio id="bg-music" loop>
             <source src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3" type="audio/mpeg">
         </audio>
 
         <!-- TOMBOL MUSIK MENGAMBANG -->
-        <div id="music-control" onclick="toggleMusic()">
-            <i class="fa-solid fa-compact-disc"></i>
+        <div id="music-control" onclick="toggleMusic()" title="Putar/Hentikan Musik">
+            <i class="fa-solid fa-compact-disc fa-lg"></i>
         </div>
 
         <!-- PAGE 1: COVER / SAMPUL -->
-        <div id="cover">
-            <div class="gold-border">
+        <div id="cover" class="animate__animated">
+            <div class="gold-border animate__animated animate__zoomIn">
                 <p class="cinzel-title">The Wedding Of</p>
                 <h1 class="script-title">[Nama Pria] & [Nama Wanita]</h1>
                 <p style="font-size: 0.9rem; letter-spacing: 1px; margin-top: 10px;">[Hari, Tanggal Bulan Tahun]</p>
@@ -345,7 +400,7 @@
                     <h3 id="guest-name" style="font-size: 1.2rem; color: var(--gold-light); margin-top: 5px;">Tamu Undangan</h3>
                 </div>
 
-                <button class="btn-gold" onclick="openInvitation()">
+                <button class="btn-gold animate__animated animate__pulse animate__infinite" onclick="openInvitation()">
                     <i class="fa-solid fa-envelope-open"></i> Buka Undangan
                 </button>
             </div>
@@ -369,7 +424,6 @@
             <h2 class="section-heading">Mempelai Pria</h2>
             <div class="divider-ornament">✦ ❦ ✦</div>
             <div class="card-luxury">
-                <!-- Ganti foto pria -->
                 <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80" alt="Mempelai Pria" class="circle-photo">
                 <h3 class="profile-name">[Nama Lengkap Pria]</h3>
                 <p style="font-size: 0.85rem; color: var(--burgundy); font-weight: 600; margin-bottom: 10px;">Putra Pertama dari:</p>
@@ -382,7 +436,6 @@
             <h2 class="section-heading">Mempelai Wanita</h2>
             <div class="divider-ornament">✦ ❦ ✦</div>
             <div class="card-luxury">
-                <!-- Ganti foto wanita -->
                 <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Mempelai Wanita" class="circle-photo">
                 <h3 class="profile-name">[Nama Lengkap Wanita]</h3>
                 <p style="font-size: 0.85rem; color: var(--burgundy); font-weight: 600; margin-bottom: 10px;">Putri Kedua dari:</p>
@@ -434,7 +487,6 @@
                 <h3 style="color: var(--burgundy); font-family: 'Cinzel', serif; margin-bottom: 5px;">[Nama Gedung / Masjid]</h3>
                 <p style="font-size: 0.9rem; margin-bottom: 15px;">[Alamat Lengkap Lokasi Acara, Kota]</p>
                 
-                <!-- Tombol Tautan Google Maps -->
                 <a href="https://maps.google.com" target="_blank" class="btn-gold" style="margin-bottom: 20px; font-size: 0.8rem; padding: 10px 20px;">
                     <i class="fa-solid fa-map-location-dot"></i> Buka Google Maps
                 </a>
@@ -536,8 +588,21 @@
 
     </div>
 
-    <!-- JAVASCRIPT INTERAKTIF -->
+    <!-- JAVASCRIPT ANIMASI & INTERAKTIF -->
     <script>
+        // Efek Scroll Reveal (Animasi Muncul Saat Halaman Digulir)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.page-section').forEach(section => {
+            observer.observe(section);
+        });
+
         // Buka Undangan & Putar Musik
         function openInvitation() {
             document.getElementById('cover').classList.add('hide');
@@ -570,7 +635,7 @@
             document.getElementById('guest-name').innerText = guestName;
         }
 
-        // Hitung Mundur Waktu Acara (Ubah target tanggal di bawah: 'YYYY-MM-DDTHH:MM:SS')
+        // Hitung Mundur Waktu Acara
         const targetDate = new Date("2026-12-31T08:00:00").getTime();
         setInterval(() => {
             const now = new Date().getTime();
