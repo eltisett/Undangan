@@ -5,20 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Wedding of [Nama Pria] & [Nama Wanita]</title>
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <!-- FontAwesome untuk Ikon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Animate.css untuk Animasi Siap Pakai -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <style>
         :root {
-            --burgundy-dark: #3b0914;
+            --burgundy-dark: #2a050d;
             --burgundy: #581121;
-            --burgundy-light: #791b31;
+            --burgundy-light: #7c1930;
             --gold: #d4af37;
-            --gold-light: #f3e5ab;
-            --cream: #fcf9f5;
-            --text-dark: #2c2c2c;
+            --gold-bright: #fff2b2;
+            --gold-deep: #9e7b1c;
+            --cream: #fcf8f2;
+            --text-dark: #2c1e21;
             --white: #ffffff;
         }
 
@@ -28,42 +27,174 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: var(--burgundy-dark);
             color: var(--text-dark);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
             overflow-x: hidden;
+            position: relative;
         }
 
-        .wrapper {
-            width: 100%;
-            max-width: 480px;
-            background-color: var(--cream);
-            min-height: 100vh;
-            position: relative;
-            box-shadow: 0 0 40px rgba(0,0,0,0.7);
+        /* =========================================
+           EFEK CAHAYA LIGHTING KEEMASAN (AMBIENT)
+           ========================================= */
+        .ambient-lighting {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 50;
             overflow: hidden;
         }
 
-        /* 1. PAGE 1: COVER / SAMPUL */
-        #cover {
+        .light-orb {
             position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 236, 153, 0.28) 0%, rgba(212, 175, 55, 0.08) 45%, transparent 70%);
+            filter: blur(20px);
+            animation: driftLight 12s ease-in-out infinite alternate;
+        }
+
+        .orb-1 { width: 350px; height: 350px; top: -80px; left: -80px; }
+        .orb-2 { width: 450px; height: 450px; bottom: -100px; right: -100px; animation-delay: -5s; }
+        .orb-3 { width: 280px; height: 280px; top: 45%; left: 50%; transform: translate(-50%, -50%); animation-duration: 9s; }
+
+        @keyframes driftLight {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.6; }
+            50% { transform: translate(30px, -25px) scale(1.15); opacity: 0.95; }
+            100% { transform: translate(-20px, 20px) scale(0.95); opacity: 0.7; }
+        }
+
+        /* =========================================
+           ANIMASI KUPU-KUPU TERBANG
+           ========================================= */
+        .butterfly-container {
+            position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(rgba(59, 9, 20, 0.85), rgba(59, 9, 20, 0.95)),
-                        url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80') center/cover;
-            color: var(--white);
-            display: flex;
-            flex-direction: column;
+            pointer-events: none;
+            z-index: 60;
+            overflow: hidden;
+        }
+
+        .butterfly {
+            position: absolute;
+            width: 26px;
+            height: 26px;
+            opacity: 0.85;
+            filter: drop-shadow(0 0 8px rgba(255, 223, 100, 0.9));
+            animation: flyAcross linear infinite;
+        }
+
+        .butterfly svg {
+            width: 100%;
+            height: 100%;
+            fill: url(#goldGrad);
+            animation: flapWings 0.35s ease-in-out infinite alternate;
+        }
+
+        @keyframes flapWings {
+            0% { transform: scaleX(1) rotate(0deg); }
+            100% { transform: scaleX(0.35) rotate(6deg); }
+        }
+
+        @keyframes flyAcross {
+            0% {
+                transform: translate(-10vw, 90vh) rotate(25deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.9; }
+            50% {
+                transform: translate(50vw, 45vh) rotate(-15deg);
+            }
+            90% { opacity: 0.9; }
+            100% {
+                transform: translate(110vw, -10vh) rotate(30deg);
+                opacity: 0;
+            }
+        }
+
+        /* =========================================
+           TULISAN MENGKILAP (SHIMMER GOLD TEXT)
+           ========================================= */
+        .shimmer-gold {
+            background: linear-gradient(
+                110deg,
+                #b8860b 15%,
+                #d4af37 35%,
+                #fff8dc 50%,
+                #d4af37 65%,
+                #996515 85%
+            );
+            background-size: 250% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: goldShine 3.8s linear infinite;
+            filter: drop-shadow(0 2px 6px rgba(212, 175, 55, 0.25));
+        }
+
+        @keyframes goldShine {
+            to { background-position: 250% center; }
+        }
+
+        /* =========================================
+           ANIMASI CINCIN BERPUTAR 3D
+           ========================================= */
+        .spinning-rings-wrap {
+            display: inline-flex;
             justify-content: center;
             align-items: center;
-            padding: 30px;
-            text-align: center;
+            width: 85px;
+            height: 85px;
+            margin: 10px auto 15px auto;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212,175,55,0.22), transparent 70%);
+            perspective: 800px;
+        }
+
+        .spinning-rings {
+            width: 64px;
+            height: 64px;
+            animation: spinRing3D 6s linear infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 226, 112, 0.8));
+        }
+
+        @keyframes spinRing3D {
+            0% { transform: rotateY(0deg) rotateZ(-8deg); }
+            50% { transform: rotateY(180deg) rotateZ(8deg); }
+            100% { transform: rotateY(360deg) rotateZ(-8deg); }
+        }
+
+        /* =========================================
+           LAYOUT RESPONSIF OTOMATIS HP & PC
+           ========================================= */
+        .main-wrapper {
+            width: 100%;
+            max-width: 1100px; /* Lebar maksimal estetik di PC */
+            margin: 0 auto;
+            background-color: var(--cream);
+            position: relative;
+            box-shadow: 0 0 60px rgba(0, 0, 0, 0.85);
+            border-left: 1px solid rgba(212, 175, 55, 0.35);
+            border-right: 1px solid rgba(212, 175, 55, 0.35);
+        }
+
+        /* PAGE 1: COVER / SAMPUL FULLSCREEN */
+        #cover {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100vh;
+            background: radial-gradient(circle at center, rgba(88, 17, 33, 0.82), rgba(34, 4, 11, 0.96)),
+                        url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80') center/cover;
+            color: var(--white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
             z-index: 1000;
-            transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
+            transition: transform 1.1s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.9s ease;
         }
 
         #cover.hide {
@@ -72,390 +203,457 @@
             pointer-events: none;
         }
 
-        .gold-border {
-            border: 1px solid var(--gold);
-            padding: 40px 20px;
+        .cover-card {
             width: 100%;
-            border-radius: 12px;
-            background: rgba(59, 9, 20, 0.45);
-            backdrop-filter: blur(6px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            max-width: 540px;
+            border: 1.5px solid var(--gold);
+            padding: 40px 25px;
+            border-radius: 16px;
+            background: rgba(42, 5, 13, 0.55);
+            backdrop-filter: blur(8px);
+            text-align: center;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.25), inset 0 0 25px rgba(212, 175, 55, 0.15);
+            position: relative;
         }
 
         .script-title {
             font-family: 'Great Vibes', cursive;
-            font-size: 3.5rem;
-            color: var(--gold-light);
-            margin: 15px 0;
-            line-height: 1.1;
+            font-size: clamp(2.8rem, 6vw, 4.5rem); /* Otomatis menyesuaikan HP & PC */
+            line-height: 1.15;
+            margin: 10px 0;
         }
 
-        .cinzel-title {
+        .cinzel-sub {
             font-family: 'Cinzel', serif;
-            letter-spacing: 3px;
-            font-size: 0.85rem;
+            letter-spacing: 4px;
+            font-size: clamp(0.75rem, 2vw, 0.95rem);
             color: var(--gold);
             text-transform: uppercase;
         }
 
-        .guest-section {
-            margin: 25px 0;
-            background: rgba(212, 175, 55, 0.12);
-            border: 1px solid var(--gold);
-            padding: 15px;
-            border-radius: 8px;
-            width: 100%;
+        .guest-box {
+            margin: 22px auto;
+            padding: 15px 20px;
+            border: 1px solid rgba(212, 175, 55, 0.6);
+            border-radius: 10px;
+            background: rgba(212, 175, 55, 0.1);
+            max-width: 380px;
         }
 
         .btn-gold {
-            background: linear-gradient(135deg, var(--gold), #aa8c2c);
+            background: linear-gradient(135deg, #f3e5ab, #d4af37, #aa8c2c);
             color: var(--burgundy-dark);
             border: none;
-            padding: 12px 30px;
+            padding: 14px 32px;
             font-family: 'Cinzel', serif;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 0.9rem;
-            border-radius: 30px;
+            border-radius: 50px;
             cursor: pointer;
-            box-shadow: 0 4px 20px rgba(212,175,55,0.5);
-            transition: all 0.4s ease;
+            box-shadow: 0 5px 25px rgba(212, 175, 55, 0.55);
+            transition: all 0.35s ease;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 10px;
             text-decoration: none;
         }
 
         .btn-gold:hover {
-            transform: scale(1.08) translateY(-2px);
-            box-shadow: 0 6px 25px rgba(212,175,55,0.7);
-            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 8px 30px rgba(255, 230, 128, 0.8);
         }
 
-        /* Konten Halaman & Efek Scroll Reveal */
+        /* =========================================
+           SECTION HALAMAN & ANIMASI SCROLL REVEAL
+           ========================================= */
         .page-section {
-            padding: 60px 25px;
+            padding: clamp(50px, 8vw, 85px) clamp(20px, 5vw, 60px);
             text-align: center;
-            border-bottom: 2px solid rgba(212, 175, 55, 0.2);
-            background-color: var(--cream);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+            position: relative;
             opacity: 0;
-            transform: translateY(40px);
-            transition: all 0.8s ease-out;
+            transform: translateY(45px) scale(0.98);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .page-section.visible {
             opacity: 1;
-            transform: translateY(0);
+            transform: translateY(0) scale(1);
+        }
+
+        .section-alt {
+            background: linear-gradient(180deg, #f7efe4 0%, #fcf8f2 100%);
         }
 
         h2.section-heading {
             font-family: 'Cinzel', serif;
-            color: var(--burgundy);
-            font-size: 1.8rem;
-            margin-bottom: 10px;
+            font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+            margin-bottom: 8px;
         }
 
         .divider-ornament {
             color: var(--gold);
             font-size: 1.2rem;
-            margin-bottom: 25px;
-            animation: pulseGlow 2s infinite;
+            margin-bottom: 30px;
+            letter-spacing: 6px;
         }
 
-        @keyframes pulseGlow {
-            0% { transform: scale(1); opacity: 0.8; }
-            50% { transform: scale(1.15); opacity: 1; }
-            100% { transform: scale(1); opacity: 0.8; }
+        /* Grid Responsif PC (2 Kolom) & HP (1 Kolom) */
+        .grid-2-col {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            max-width: 900px;
+            margin: 0 auto;
         }
 
-        /* Kartu Profil & Detail */
+        @media (min-width: 768px) {
+            .grid-2-col {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
         .card-luxury {
             background: var(--white);
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            border-radius: 12px;
-            padding: 30px 20px;
-            box-shadow: 0 10px 30px rgba(59,9,20,0.08);
-            margin-bottom: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 16px;
+            padding: 35px 25px;
+            box-shadow: 0 12px 35px rgba(59, 9, 20, 0.07);
             transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-luxury::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--burgundy), var(--gold), var(--burgundy));
         }
 
         .card-luxury:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 35px rgba(59,9,20,0.12);
+            transform: translateY(-6px);
+            box-shadow: 0 18px 45px rgba(59, 9, 20, 0.13);
         }
 
         .circle-photo {
-            width: 140px;
-            height: 140px;
+            width: 150px;
+            height: 150px;
             border-radius: 50%;
             object-fit: cover;
             border: 3px solid var(--gold);
-            margin: 0 auto 15px auto;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            padding: 4px;
+            background: var(--white);
+            margin: 0 auto 18px auto;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35);
             transition: transform 0.5s ease;
         }
 
         .circle-photo:hover {
-            transform: rotate(5deg) scale(1.05);
+            transform: scale(1.06);
         }
 
         .profile-name {
             font-family: 'Cinzel', serif;
-            font-size: 1.3rem;
+            font-size: 1.35rem;
             color: var(--burgundy);
             font-weight: 700;
-            margin-bottom: 5px;
+            margin-bottom: 8px;
         }
 
         /* Countdown Timer */
         .countdown-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-            margin: 20px 0;
+            gap: 12px;
+            max-width: 550px;
+            margin: 30px auto 0 auto;
         }
 
         .countdown-box {
-            background: var(--burgundy);
-            color: var(--gold-light);
-            padding: 12px 5px;
-            border-radius: 8px;
+            background: linear-gradient(145deg, var(--burgundy), var(--burgundy-dark));
+            color: var(--gold-bright);
+            padding: 16px 8px;
+            border-radius: 12px;
             border: 1px solid var(--gold);
-            animation: floatBox 3s ease-in-out infinite;
-        }
-
-        .countdown-box:nth-child(even) {
-            animation-delay: 1.5s;
-        }
-
-        @keyframes floatBox {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-5px); }
+            box-shadow: 0 6px 20px rgba(42, 5, 13, 0.25);
         }
 
         .countdown-number {
             font-family: 'Cinzel', serif;
-            font-size: 1.3rem;
-            font-weight: bold;
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            font-weight: 700;
         }
 
         .countdown-label {
-            font-size: 0.65rem;
+            font-size: 0.7rem;
             text-transform: uppercase;
             letter-spacing: 1px;
+            margin-top: 4px;
+            color: var(--gold);
         }
 
         /* Love Story Timeline */
         .timeline {
+            max-width: 700px;
+            margin: 0 auto;
             position: relative;
-            padding-left: 20px;
+            padding-left: 25px;
             text-align: left;
-            margin-top: 20px;
         }
 
         .timeline::before {
             content: '';
             position: absolute;
-            left: 5px; top: 5px; bottom: 5px;
+            left: 6px; top: 5px; bottom: 5px;
             width: 2px;
-            background: var(--gold);
+            background: linear-gradient(180deg, var(--gold), var(--burgundy));
         }
 
         .timeline-item {
             position: relative;
-            margin-bottom: 25px;
-            padding-left: 20px;
-            animation: fadeInRight 0.8s ease both;
+            margin-bottom: 28px;
+            padding: 20px;
+            background: var(--white);
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.04);
         }
 
         .timeline-item::before {
             content: '';
             position: absolute;
-            left: -19px; top: 4px;
-            width: 10px; height: 10px;
+            left: -25px; top: 24px;
+            width: 14px; height: 14px;
             border-radius: 50%;
             background: var(--burgundy);
-            border: 2px solid var(--gold);
-            box-shadow: 0 0 8px var(--gold);
+            border: 3px solid var(--gold);
+            box-shadow: 0 0 10px var(--gold);
         }
 
-        /* Galeri Foto Grid dengan Zoom */
+        /* Galeri Foto Responsif (2 kolom HP, 4 kolom PC) */
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
+            gap: 14px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
         }
 
         .gallery-item {
-            border-radius: 10px;
+            border-radius: 12px;
             overflow: hidden;
-            border: 1px solid var(--gold);
-            height: 150px;
+            border: 2px solid rgba(212, 175, 55, 0.5);
+            height: 210px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
         }
 
         .gallery-item img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.5s ease, filter 0.3s ease;
+            transition: transform 0.6s ease;
         }
 
         .gallery-item img:hover {
             transform: scale(1.12);
-            filter: brightness(1.1);
         }
 
-        /* Form RSVP & Ucapan */
+        /* Form Input */
         input, select, textarea {
             width: 100%;
-            padding: 12px;
-            margin-bottom: 15px;
-            border: 1px solid #d1bd9d;
-            border-radius: 6px;
-            background: #fff;
+            padding: 13px 15px;
+            margin-bottom: 14px;
+            border: 1px solid #d6c3a5;
+            border-radius: 8px;
+            background: #fffdf9;
             font-family: 'Plus Jakarta Sans', sans-serif;
-            transition: border-color 0.3s, box-shadow 0.3s;
+            font-size: 0.9rem;
         }
 
         input:focus, select:focus, textarea:focus {
             outline: none;
             border-color: var(--gold);
-            box-shadow: 0 0 8px rgba(212,175,55,0.3);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
         }
 
         .comment-box {
-            background: #fff;
-            border: 1px solid rgba(212,175,55,0.3);
-            padding: 12px;
-            border-radius: 8px;
+            background: #fffdf9;
+            border-left: 3px solid var(--gold);
+            padding: 12px 15px;
+            border-radius: 6px;
             margin-bottom: 10px;
             text-align: left;
-            animation: fadeInUp 0.5s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
         }
 
-        /* Musik Control Tombol Mengambang */
+        /* Tombol Musik Mengambang */
         #music-control {
             position: fixed;
-            bottom: 25px;
-            right: 25px;
-            background: var(--burgundy);
-            color: var(--gold);
+            bottom: 24px;
+            right: 24px;
+            background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
+            color: var(--gold-bright);
             border: 2px solid var(--gold);
-            width: 50px; height: 50px;
+            width: 52px; height: 52px;
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
             cursor: pointer;
-            z-index: 999;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
-            animation: rotateVinyl 4s linear infinite paused, floatMusic 3s ease-in-out infinite;
+            z-index: 900;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            animation: spinDisc 4s linear infinite paused;
         }
 
         #music-control.playing {
-            animation-play-state: running, running;
+            animation-play-state: running;
         }
 
-        @keyframes rotateVinyl {
+        @keyframes spinDisc {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
         }
 
-        @keyframes floatMusic {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
-        }
-
         footer {
             background: var(--burgundy-dark);
-            color: var(--gold-light);
-            padding: 30px 20px;
+            color: var(--gold-bright);
+            padding: 40px 20px;
             text-align: center;
             font-size: 0.85rem;
+            border-top: 2px solid var(--gold);
         }
     </style>
 </head>
 <body>
 
-    <div class="wrapper">
+    <!-- DEFINISI GRADASI EMAS UNTUK SVG KUPU-KUPU & CINCIN -->
+    <svg width="0" height="0" style="position:absolute;">
+        <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff3b0" />
+                <stop offset="50%" stop-color="#d4af37" />
+                <stop offset="100%" stop-color="#8c6214" />
+            </linearGradient>
+        </defs>
+    </svg>
 
-        <!-- AUDIO LATAR BELAKANG -->
-        <audio id="bg-music" loop>
-            <source src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3" type="audio/mpeg">
-        </audio>
+    <!-- CAHAYA LIGHTING KEEMASAN -->
+    <div class="ambient-lighting">
+        <div class="light-orb orb-1"></div>
+        <div class="light-orb orb-2"></div>
+        <div class="light-orb orb-3"></div>
+    </div>
 
-        <!-- TOMBOL MUSIK MENGAMBANG -->
-        <div id="music-control" onclick="toggleMusic()" title="Putar/Hentikan Musik">
-            <i class="fa-solid fa-compact-disc fa-lg"></i>
-        </div>
+    <!-- KUPU-KUPU EMAS TERBANG -->
+    <div class="butterfly-container" id="butterfly-field"></div>
 
-        <!-- PAGE 1: COVER / SAMPUL -->
-        <div id="cover" class="animate__animated">
-            <div class="gold-border animate__animated animate__zoomIn">
-                <p class="cinzel-title">The Wedding Of</p>
-                <h1 class="script-title">[Nama Pria] & [Nama Wanita]</h1>
-                <p style="font-size: 0.9rem; letter-spacing: 1px; margin-top: 10px;">[Hari, Tanggal Bulan Tahun]</p>
+    <!-- AUDIO LATAR BELAKANG -->
+    <audio id="bg-music" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3" type="audio/mpeg">
+    </audio>
 
-                <div class="guest-section">
-                    <p style="font-size: 0.8rem; opacity: 0.8;">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
-                    <h3 id="guest-name" style="font-size: 1.2rem; color: var(--gold-light); margin-top: 5px;">Tamu Undangan</h3>
-                </div>
+    <!-- TOMBOL MUSIK MENGAMBANG -->
+    <div id="music-control" onclick="toggleMusic()" title="Putar / Hentikan Musik">
+        <i class="fa-solid fa-compact-disc fa-lg"></i>
+    </div>
 
-                <button class="btn-gold animate__animated animate__pulse animate__infinite" onclick="openInvitation()">
-                    <i class="fa-solid fa-envelope-open"></i> Buka Undangan
-                </button>
+    <!-- =========================================
+         PAGE 1: COVER / SAMPUL
+         ========================================= -->
+    <div id="cover">
+        <div class="cover-card">
+            <p class="cinzel-sub">The Wedding Of</p>
+
+            <!-- ANIMASI CINCIN BERPUTAR 3D -->
+            <div class="spinning-rings-wrap">
+                <svg class="spinning-rings" viewBox="0 0 100 100">
+                    <circle cx="38" cy="54" r="22" fill="none" stroke="url(#goldGrad)" stroke-width="5"/>
+                    <circle cx="62" cy="48" r="22" fill="none" stroke="url(#goldGrad)" stroke-width="5"/>
+                    <polygon points="62,18 68,26 62,32 56,26" fill="#ffffff"/>
+                </svg>
             </div>
+
+            <h1 class="script-title shimmer-gold">[Nama Pria] &amp; [Nama Wanita]</h1>
+            <p style="font-size: 0.95rem; letter-spacing: 2px; color: var(--gold-bright);">[Hari, Tanggal Bulan Tahun]</p>
+
+            <div class="guest-box">
+                <p style="font-size: 0.8rem; opacity: 0.85;">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+                <h3 id="guest-name" style="font-size: 1.25rem; color: var(--gold-bright); margin-top: 5px;">Tamu Undangan</h3>
+            </div>
+
+            <button class="btn-gold" onclick="openInvitation()">
+                <i class="fa-solid fa-envelope-open-text"></i> Buka Undangan
+            </button>
         </div>
+    </div>
+
+    <!-- =========================================
+         KONTEN UTAMA RESPONSIF (HP & PC)
+         ========================================= -->
+    <div class="main-wrapper">
 
         <!-- PAGE 2: SALAM & KUTIPAN -->
         <section class="page-section">
-            <p class="cinzel-title" style="color: var(--burgundy);">Ar-Rum: 21</p>
+            <p class="cinzel-sub" style="color: var(--burgundy); font-weight: 700;">QS. Ar-Rum : 21</p>
             <div class="divider-ornament">✦ ❦ ✦</div>
-            <p style="font-style: italic; font-size: 0.95rem; line-height: 1.7; color: var(--burgundy-dark);">
-                "Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."
+            <p style="max-width: 720px; margin: 0 auto; font-style: italic; font-size: 1rem; line-height: 1.8; color: var(--burgundy-dark);">
+                “Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya diantaramu rasa kasih dan sayang.”
             </p>
-            <p style="margin-top: 15px; font-weight: 600; font-size: 0.9rem; color: var(--burgundy);">Assalamu’alaikum Wr. Wb.</p>
-            <p style="font-size: 0.9rem; margin-top: 10px; line-height: 1.6;">
-                Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami.
+            <p style="margin-top: 22px; font-weight: 700; font-size: 1.05rem; color: var(--burgundy);">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
+            <p style="max-width: 650px; margin: 10px auto 0 auto; font-size: 0.95rem; line-height: 1.6;">
+                Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan akad dan resepsi pernikahan putra-putri kami:
             </p>
         </section>
 
-        <!-- PAGE 3: MEMPELAI PRIA -->
-        <section class="page-section">
-            <h2 class="section-heading">Mempelai Pria</h2>
+        <!-- PAGE 3 & 4: MEMPELAI PRIA & WANITA -->
+        <section class="page-section section-alt">
+            <h2 class="section-heading shimmer-gold">Kedua Mempelai</h2>
             <div class="divider-ornament">✦ ❦ ✦</div>
-            <div class="card-luxury">
-                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80" alt="Mempelai Pria" class="circle-photo">
-                <h3 class="profile-name">[Nama Lengkap Pria]</h3>
-                <p style="font-size: 0.85rem; color: var(--burgundy); font-weight: 600; margin-bottom: 10px;">Putra Pertama dari:</p>
-                <p style="font-size: 0.9rem;">Bapak [Nama Ayah Pria] & Ibu [Nama Ibu Pria]</p>
+
+            <div class="grid-2-col">
+                <!-- PAGE 3: MEMPELAI PRIA -->
+                <div class="card-luxury">
+                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80" alt="Mempelai Pria" class="circle-photo">
+                    <h3 class="profile-name">[Nama Lengkap Pria]</h3>
+                    <p style="font-size: 0.85rem; color: var(--burgundy); font-weight: 600; margin-bottom: 8px;">Putra Pertama dari:</p>
+                    <p style="font-size: 0.92rem;">Bapak [Nama Ayah Pria]<br>&amp; Ibu [Nama Ibu Pria]</p>
+                </div>
+
+                <!-- PAGE 4: MEMPELAI WANITA -->
+                <div class="card-luxury">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Mempelai Wanita" class="circle-photo">
+                    <h3 class="profile-name">[Nama Lengkap Wanita]</h3>
+                    <p style="font-size: 0.85rem; color: var(--burgundy); font-weight: 600; margin-bottom: 8px;">Putri Kedua dari:</p>
+                    <p style="font-size: 0.92rem;">Bapak [Nama Ayah Wanita]<br>&amp; Ibu [Nama Ibu Wanita]</p>
+                </div>
             </div>
         </section>
 
-        <!-- PAGE 4: MEMPELAI WANITA -->
+        <!-- PAGE 5: DETAIL ACARA & COUNTDOWN -->
         <section class="page-section">
-            <h2 class="section-heading">Mempelai Wanita</h2>
+            <h2 class="section-heading shimmer-gold">Rangkaian Acara</h2>
             <div class="divider-ornament">✦ ❦ ✦</div>
-            <div class="card-luxury">
-                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Mempelai Wanita" class="circle-photo">
-                <h3 class="profile-name">[Nama Lengkap Wanita]</h3>
-                <p style="font-size: 0.85rem; color: var(--burgundy); font-weight: 600; margin-bottom: 10px;">Putri Kedua dari:</p>
-                <p style="font-size: 0.9rem;">Bapak [Nama Ayah Wanita] & Ibu [Nama Ibu Wanita]</p>
-            </div>
-        </section>
 
-        <!-- PAGE 5: DETAIL ACARA -->
-        <section class="page-section">
-            <h2 class="section-heading">Waktu & Tempat</h2>
-            <div class="divider-ornament">✦ ❦ ✦</div>
-            
-            <div class="card-luxury">
-                <h3 style="color: var(--burgundy); font-family: 'Cinzel', serif; margin-bottom: 8px;">Akad Nikah</h3>
-                <p style="font-weight: 600; font-size: 0.95rem;">[Hari, Tanggal Bulan Tahun]</p>
-                <p style="font-size: 0.9rem; margin: 5px 0 15px;">Pukul 08.00 WIB s.d. Selesai</p>
-                <hr style="border: 0; border-top: 1px dashed var(--gold); margin: 15px 0;">
-                <h3 style="color: var(--burgundy); font-family: 'Cinzel', serif; margin-bottom: 8px;">Resepsi Pernikahan</h3>
-                <p style="font-weight: 600; font-size: 0.95rem;">[Hari, Tanggal Bulan Tahun]</p>
-                <p style="font-size: 0.9rem; margin: 5px 0;">Pukul 11.00 - 14.00 WIB</p>
+            <div class="grid-2-col">
+                <div class="card-luxury">
+                    <h3 style="color: var(--burgundy); font-family: 'Cinzel', serif; font-size: 1.25rem; margin-bottom: 10px;">Akad Nikah</h3>
+                    <p style="font-weight: 600; font-size: 1rem;">[Hari, Tanggal Bulan Tahun]</p>
+                    <p style="font-size: 0.92rem; margin-top: 6px; color: var(--burgundy-light);">Pukul 08.00 WIB s.d. Selesai</p>
+                </div>
+
+                <div class="card-luxury">
+                    <h3 style="color: var(--burgundy); font-family: 'Cinzel', serif; font-size: 1.25rem; margin-bottom: 10px;">Resepsi Pernikahan</h3>
+                    <p style="font-weight: 600; font-size: 1rem;">[Hari, Tanggal Bulan Tahun]</p>
+                    <p style="font-size: 0.92rem; margin-top: 6px; color: var(--burgundy-light);">Pukul 11.00 - 14.00 WIB</p>
+                </div>
             </div>
 
             <!-- HITUNG MUNDUR -->
@@ -480,130 +678,156 @@
         </section>
 
         <!-- PAGE 6: PETA & PANDUAN LOKASI -->
-        <section class="page-section">
-            <h2 class="section-heading">Lokasi & Panduan</h2>
+        <section class="page-section section-alt">
+            <h2 class="section-heading shimmer-gold">Lokasi &amp; Panduan</h2>
             <div class="divider-ornament">✦ ❦ ✦</div>
-            <div class="card-luxury">
-                <h3 style="color: var(--burgundy); font-family: 'Cinzel', serif; margin-bottom: 5px;">[Nama Gedung / Masjid]</h3>
-                <p style="font-size: 0.9rem; margin-bottom: 15px;">[Alamat Lengkap Lokasi Acara, Kota]</p>
-                
-                <a href="https://maps.google.com" target="_blank" class="btn-gold" style="margin-bottom: 20px; font-size: 0.8rem; padding: 10px 20px;">
+            <div class="card-luxury" style="max-width: 720px; margin: 0 auto;">
+                <h3 style="color: var(--burgundy); font-family: 'Cinzel', serif; font-size: 1.25rem; margin-bottom: 8px;">[Nama Gedung / Masjid]</h3>
+                <p style="font-size: 0.95rem; margin-bottom: 20px;">[Alamat Lengkap Lokasi Acara, Kota]</p>
+
+                <a href="https://maps.google.com" target="_blank" class="btn-gold" style="margin-bottom: 22px;">
                     <i class="fa-solid fa-map-location-dot"></i> Buka Google Maps
                 </a>
 
-                <div style="text-align: left; font-size: 0.85rem; background: rgba(212,175,55,0.08); padding: 12px; border-radius: 8px;">
-                    <p><strong>Catatan & Panduan:</strong></p>
-                    <p style="margin-top: 5px;">• <strong>Dresscode:</strong> Nuansa Warna Pastel / Burgundy / Putih.</p>
-                    <p style="margin-top: 3px;">• Tersedia area parkir luas di halaman gedung utama.</p>
+                <div style="text-align: left; font-size: 0.88rem; background: rgba(212,175,55,0.1); padding: 15px 18px; border-radius: 10px; border: 1px dashed var(--gold);">
+                    <p style="color: var(--burgundy); font-weight: 700;">Panduan &amp; Informasi Tamu:</p>
+                    <p style="margin-top: 6px;">• <strong>Dresscode:</strong> Nuansa Burgundy / Cream / Putih.</p>
+                    <p style="margin-top: 4px;">• Tersedia area parkir luas di halaman utama lokasi acara.</p>
                 </div>
             </div>
         </section>
 
         <!-- PAGE 7: KISAH CINTA / LOVE STORY -->
         <section class="page-section">
-            <h2 class="section-heading">Love Story</h2>
+            <h2 class="section-heading shimmer-gold">Kisah Cinta Kami</h2>
             <div class="divider-ornament">✦ ❦ ✦</div>
             <div class="timeline">
                 <div class="timeline-item">
-                    <p style="font-size: 0.8rem; color: var(--burgundy); font-weight: bold;">[Tahun / Bulan Awal Kenal]</p>
-                    <p style="font-size: 0.85rem; margin-top: 3px;">Pertama kali bertemu di [Lokasi Pertemuan], berawal dari rekan kerja/kegiatan yang sama hingga akhirnya saling mengenal.</p>
+                    <p style="font-size: 0.85rem; color: var(--burgundy); font-weight: 700;">[Tahun / Bulan Awal Kenal]</p>
+                    <p style="font-size: 0.9rem; margin-top: 5px; line-height: 1.6;">Pertama kali bertemu di [Lokasi Pertemuan], berawal dari perkenalan sederhana hingga tumbuh rasa saling menghargai.</p>
                 </div>
                 <div class="timeline-item">
-                    <p style="font-size: 0.8rem; color: var(--burgundy); font-weight: bold;">[Tahun Komitmen / Lamaran]</p>
-                    <p style="font-size: 0.85rem; margin-top: 3px;">Setelah melalui perjalanan panjang dan niat yang kuat, kami memutuskan untuk membawa hubungan ini ke jenjang serius melalui proses lamaran resmi.</p>
+                    <p style="font-size: 0.85rem; color: var(--burgundy); font-weight: 700;">[Tahun Lamaran / Khitbah]</p>
+                    <p style="font-size: 0.9rem; margin-top: 5px; line-height: 1.6;">Dengan niat tulus dan restu kedua orang tua, kami melangkah ke jenjang khitbah sebagai tanda keseriusan.</p>
                 </div>
                 <div class="timeline-item">
-                    <p style="font-size: 0.8rem; color: var(--burgundy); font-weight: bold;">[Hari Pernikahan]</p>
-                    <p style="font-size: 0.85rem; margin-top: 3px;">Hari ini, dengan ridho Allah SWT, kami menyatukan janji suci untuk mengarungi bahtera rumah tangga bersama.</p>
+                    <p style="font-size: 0.85rem; color: var(--burgundy); font-weight: 700;">[Hari Pernikahan]</p>
+                    <p style="font-size: 0.9rem; margin-top: 5px; line-height: 1.6;">Insya Allah hari ini kami mengikat janji suci pernikahan untuk membangun keluarga sakinah, mawaddah, warahmah.</p>
                 </div>
             </div>
         </section>
 
         <!-- PAGE 8: GALERI FOTO -->
-        <section class="page-section">
-            <h2 class="section-heading">Galeri Momen</h2>
+        <section class="page-section section-alt">
+            <h2 class="section-heading shimmer-gold">Galeri Momen</h2>
             <div class="divider-ornament">✦ ❦ ✦</div>
             <div class="gallery-grid">
-                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=400&q=80" alt="Galeri 1"></div>
-                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=400&q=80" alt="Galeri 2"></div>
-                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=400&q=80" alt="Galeri 3"></div>
-                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=400&q=80" alt="Galeri 4"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=500&q=80" alt="Galeri 1"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=500&q=80" alt="Galeri 2"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=500&q=80" alt="Galeri 3"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=500&q=80" alt="Galeri 4"></div>
             </div>
         </section>
 
         <!-- PAGE 9: RSVP & AMPLOP DIGITAL -->
         <section class="page-section">
-            <h2 class="section-heading">RSVP & Amplop Digital</h2>
+            <h2 class="section-heading shimmer-gold">RSVP &amp; Tanda Kasih</h2>
             <div class="divider-ornament">✦ ❦ ✦</div>
-            
-            <div class="card-luxury" style="text-align: left;">
-                <h3 style="color: var(--burgundy); font-family: 'Cinzel', serif; font-size: 1.1rem; margin-bottom: 10px; text-align: center;">Konfirmasi Kehadiran</h3>
-                <input type="text" id="rsvp-name" placeholder="Nama Lengkap Tamu">
-                <select id="rsvp-status">
-                    <option value="Hadir">Hadir (Insya Allah)</option>
-                    <option value="Tidak Hadir">Berhalangan Hadir</option>
-                </select>
-                <button class="btn-gold" style="width: 100%; justify-content: center;" onclick="sendRSVP()">Kirim Konfirmasi</button>
-            </div>
 
-            <div class="card-luxury">
-                <h3 style="color: var(--burgundy); font-family: 'Cinzel', serif; font-size: 1.1rem; margin-bottom: 5px;">Amplop Digital</h3>
-                <p style="font-size: 0.85rem; margin-bottom: 15px;">Doa restu Anda adalah karunia terindah bagi kami. Namun jika memberi adalah ungkapan tanda kasih, berikut informasi rekening:</p>
-                
-                <div style="background: rgba(212,175,55,0.1); border: 1px solid var(--gold); padding: 12px; border-radius: 8px; margin-bottom: 10px;">
-                    <p style="font-size: 0.8rem; font-weight: bold; color: var(--burgundy);">BCA - [Nomor Rekening]</p>
-                    <p style="font-size: 0.8rem;">a.n. [Nama Pemilik Rekening]</p>
+            <div class="grid-2-col">
+                <div class="card-luxury" style="text-align: left;">
+                    <h3 style="color: var(--burgundy); font-family: 'Cinzel', serif; font-size: 1.15rem; margin-bottom: 14px; text-align: center;">Konfirmasi Kehadiran</h3>
+                    <input type="text" id="rsvp-name" placeholder="Nama Lengkap Tamu">
+                    <select id="rsvp-status">
+                        <option value="Hadir">Insya Allah Hadir</option>
+                        <option value="Tidak Hadir">Berhalangan Hadir</option>
+                    </select>
+                    <button class="btn-gold" style="width: 100%;" onclick="sendRSVP()">Kirim Konfirmasi</button>
+                </div>
+
+                <div class="card-luxury">
+                    <h3 style="color: var(--burgundy); font-family: 'Cinzel', serif; font-size: 1.15rem; margin-bottom: 10px;">Amplop Digital</h3>
+                    <p style="font-size: 0.86rem; margin-bottom: 15px; line-height: 1.5;">Doa restu Anda adalah karunia terindah bagi kami. Namun jika memberi adalah ungkapan tanda kasih, dapat melalui rekening berikut:</p>
+
+                    <div style="background: rgba(212,175,55,0.12); border: 1px solid var(--gold); padding: 14px; border-radius: 10px;">
+                        <p style="font-size: 0.9rem; font-weight: 700; color: var(--burgundy);">BCA - <span id="rek-num">[Nomor Rekening]</span></p>
+                        <p style="font-size: 0.85rem; margin: 4px 0 10px 0;">a.n. [Nama Pemilik Rekening]</p>
+                        <button class="btn-gold" style="padding: 8px 18px; font-size: 0.78rem;" onclick="copyRek()">
+                            <i class="fa-regular fa-copy"></i> Salin No. Rekening
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- PAGE 10: UCAPAN & PENUTUP -->
-        <section class="page-section">
-            <h2 class="section-heading">Ucapan & Doa</h2>
+        <section class="page-section section-alt">
+            <h2 class="section-heading shimmer-gold">Ucapan &amp; Doa Restu</h2>
             <div class="divider-ornament">✦ ❦ ✦</div>
-            
-            <div class="card-luxury" style="text-align: left;">
+
+            <div class="card-luxury" style="max-width: 680px; margin: 0 auto; text-align: left;">
                 <input type="text" id="wish-name" placeholder="Nama Anda">
-                <textarea id="wish-text" rows="3" placeholder="Tulis ucapan atau doa restu..."></textarea>
-                <button class="btn-gold" style="width: 100%; justify-content: center;" onclick="postWish()">Kirim Ucapan</button>
-                
-                <div id="wishes-container" style="margin-top: 20px; max-height: 200px; overflow-y: auto;">
+                <textarea id="wish-text" rows="3" placeholder="Tuliskan ucapan selamat &amp; doa restu untuk kedua mempelai..."></textarea>
+                <button class="btn-gold" style="width: 100%;" onclick="postWish()">Kirim Ucapan</button>
+
+                <div id="wishes-container" style="margin-top: 22px; max-height: 220px; overflow-y: auto;">
                     <div class="comment-box">
-                        <p style="font-size: 0.8rem; font-weight: bold; color: var(--burgundy);">Ahmad Fauzi</p>
-                        <p style="font-size: 0.8rem; margin-top: 3px;">Barakallah lakuma wa baraka 'alaikuma. Semoga menjadi keluarga sakinah mawaddah warahmah!</p>
+                        <p style="font-size: 0.85rem; font-weight: 700; color: var(--burgundy);">Ahmad Fauzi</p>
+                        <p style="font-size: 0.85rem; margin-top: 4px;">Barakallahu lakuma wa baraka 'alaikuma. Semoga menjadi keluarga sakinah mawaddah warahmah!</p>
                     </div>
                 </div>
             </div>
 
-            <p style="font-size: 0.9rem; line-height: 1.6; margin-top: 30px;">
-                Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.
+            <p style="max-width: 620px; margin: 35px auto 0 auto; font-size: 0.95rem; line-height: 1.7;">
+                Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.
             </p>
-            <p style="font-family: 'Cinzel', serif; font-weight: bold; color: var(--burgundy); margin-top: 15px;">Wassalamu’alaikum Wr. Wb.</p>
-            <p style="font-family: 'Great Vibes', cursive; font-size: 2.2rem; color: var(--burgundy); margin-top: 15px;">[Nama Pria] & [Nama Wanita]</p>
+            <p style="font-family: 'Cinzel', serif; font-weight: 700; color: var(--burgundy); margin-top: 15px;">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
+            <p class="script-title shimmer-gold" style="font-size: 2.8rem; margin-top: 15px;">[Nama Pria] &amp; [Nama Wanita]</p>
         </section>
 
         <footer>
-            <p>EltiSeTT Design Digital Invitation &copy; 2026</p>
+            <p>Digital Wedding Invitation &copy; 2026</p>
         </footer>
 
     </div>
 
     <!-- JAVASCRIPT ANIMASI & INTERAKTIF -->
     <script>
-        // Efek Scroll Reveal (Animasi Muncul Saat Halaman Digulir)
+        // 1. Generate Kupu-Kupu Emas Terbang Secara Otomatis
+        const butterflyField = document.getElementById('butterfly-field');
+        const butterflySVG = `
+            <svg viewBox="0 0 64 64">
+                <path d="M32 30 C22 10, 4 12, 8 30 C10 40, 24 38, 32 34 C40 38, 54 40, 56 30 C60 12, 42 10, 32 30 Z"/>
+                <path d="M32 34 C22 38, 12 50, 20 56 C26 60, 30 46, 32 38 C34 46, 38 60, 44 56 C52 50, 42 38, 32 34 Z"/>
+            </svg>`;
+
+        for (let i = 0; i < 7; i++) {
+            const b = document.createElement('div');
+            b.className = 'butterfly';
+            b.innerHTML = butterflySVG;
+            b.style.top = (Math.random() * 80 + 10) + 'vh';
+            b.style.animationDuration = (Math.random() * 10 + 14) + 's';
+            b.style.animationDelay = (Math.random() * 10) + 's';
+            const scale = Math.random() * 0.5 + 0.7;
+            b.style.width = (26 * scale) + 'px';
+            b.style.height = (26 * scale) + 'px';
+            butterflyField.appendChild(b);
+        }
+
+        // 2. Scroll Reveal Antar Halaman
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('visible');
                 }
             });
-        }, { threshold: 0.15 });
+        }, { threshold: 0.12 });
 
         document.querySelectorAll('.page-section').forEach(section => {
             observer.observe(section);
         });
 
-        // Buka Undangan & Putar Musik
+        // 3. Buka Undangan & Putar Musik
         function openInvitation() {
             document.getElementById('cover').classList.add('hide');
             const music = document.getElementById('bg-music');
@@ -611,11 +835,10 @@
             music.play().then(() => {
                 btn.classList.add('playing');
             }).catch(e => {
-                console.log("Autoplay diblokir browser:", e);
+                console.log("Autoplay dicegah browser:", e);
             });
         }
 
-        // Kontrol Tombol Musik
         function toggleMusic() {
             const music = document.getElementById('bg-music');
             const btn = document.getElementById('music-control');
@@ -628,14 +851,14 @@
             }
         }
 
-        // Tangkap Nama Tamu Otomatis dari URL (?to=Nama+Tamu)
+        // 4. Nama Tamu Otomatis dari URL (?to=Nama+Tamu)
         const urlParams = new URLSearchParams(window.location.search);
         const guestName = urlParams.get('to');
         if (guestName) {
             document.getElementById('guest-name').innerText = guestName;
         }
 
-        // Hitung Mundur Waktu Acara
+        // 5. Hitung Mundur Waktu Acara
         const targetDate = new Date("2026-12-31T08:00:00").getTime();
         setInterval(() => {
             const now = new Date().getTime();
@@ -649,10 +872,18 @@
             }
         }, 1000);
 
-        // Simulasi Kirim RSVP
+        // 6. Fitur Salin No Rekening
+        function copyRek() {
+            const rek = document.getElementById('rek-num').innerText;
+            navigator.clipboard.writeText(rek).then(() => {
+                alert('Nomor rekening berhasil disalin: ' + rek);
+            });
+        }
+
+        // 7. Kirim RSVP & Ucapan
         function sendRSVP() {
             const name = document.getElementById('rsvp-name').value;
-            if(name) {
+            if (name) {
                 alert(`Terima kasih ${name}, konfirmasi kehadiran Anda telah dicatat.`);
                 document.getElementById('rsvp-name').value = '';
             } else {
@@ -660,15 +891,14 @@
             }
         }
 
-        // Simulasi Kirim Ucapan Buku Tamu
         function postWish() {
             const name = document.getElementById('wish-name').value;
             const text = document.getElementById('wish-text').value;
-            if(name && text) {
+            if (name && text) {
                 const container = document.getElementById('wishes-container');
                 const newComment = document.createElement('div');
                 newComment.className = 'comment-box';
-                newComment.innerHTML = `<p style="font-size: 0.8rem; font-weight: bold; color: var(--burgundy);">${name}</p><p style="font-size: 0.8rem; margin-top: 3px;">${text}</p>`;
+                newComment.innerHTML = `<p style="font-size: 0.85rem; font-weight: 700; color: var(--burgundy);">${name}</p><p style="font-size: 0.85rem; margin-top: 4px;">${text}</p>`;
                 container.prepend(newComment);
                 document.getElementById('wish-name').value = '';
                 document.getElementById('wish-text').value = '';
