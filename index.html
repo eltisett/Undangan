@@ -12,6 +12,7 @@
         :root {
             --burgundy-dark: #24040b;
             --burgundy: #581121;
+            --burgundy-light: #7c1930;
             --gold: #d4af37;
             --gold-bright: #fff3b8;
             --cream: #fcf8f2;
@@ -21,24 +22,71 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--burgundy-dark); color: var(--text-dark); overflow-x: hidden; position: relative; }
-
-        /* KUPU-KUPU MAGIS */
-        .magic-butterfly-field { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 70; overflow: hidden; }
-        .magical-butterfly { position: absolute; width: 32px; height: 32px; animation: flyMagicalPath linear infinite; }
-        .magical-butterfly svg { width: 100%; height: 100%; animation: flapFast 0.3s ease-in-out infinite alternate; filter: drop-shadow(0 0 10px currentColor); }
-        @keyframes flapFast { 0% { transform: scaleX(1); } 100% { transform: scaleX(0.2); } }
-        @keyframes flyMagicalPath {
-            0% { transform: translate(-10vw, 100vh) scale(0.7) rotate(20deg); opacity: 0; }
-            15% { opacity: 0.95; }
-            50% { transform: translate(45vw, 40vh) scale(1.1) rotate(-25deg); }
-            85% { opacity: 0.95; }
-            100% { transform: translate(110vw, -15vh) scale(0.8) rotate(35deg); opacity: 0; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--burgundy-dark);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            position: relative;
         }
 
-        #cover-glitter-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
-        .gold-sea-canvas { position: absolute; bottom: 0; left: 0; width: 100%; height: 200px; pointer-events: none; z-index: 1; opacity: 0.85; }
+        /* =========================================
+           CANVAS KUPU-KUPU CGI BIRU & PINK BERCAHAYA
+           ========================================= */
+        #cgi-butterfly-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1100;
+        }
 
+        /* CANVAS GLITTER COVER & GOLD SEA */
+        #cover-glitter-canvas {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .gold-sea-canvas {
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%; height: 210px;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.9;
+        }
+
+        /* CAHAYA LIGHTING KEEMASAN */
+        .ambient-lighting {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 40;
+            overflow: hidden;
+        }
+
+        .light-orb {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 236, 153, 0.22) 0%, rgba(212, 175, 55, 0.05) 45%, transparent 70%);
+            filter: blur(22px);
+            animation: driftLight 12s ease-in-out infinite alternate;
+        }
+
+        .orb-1 { width: 350px; height: 350px; top: -80px; left: -80px; }
+        .orb-2 { width: 450px; height: 450px; bottom: -100px; right: -100px; animation-delay: -5s; }
+        .orb-3 { width: 280px; height: 280px; top: 45%; left: 50%; transform: translate(-50%, -50%); animation-duration: 9s; }
+
+        @keyframes driftLight {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.55; }
+            50% { transform: translate(30px, -25px) scale(1.15); opacity: 0.9; }
+            100% { transform: translate(-20px, 20px) scale(0.95); opacity: 0.65; }
+        }
+
+        /* TULISAN MENGKILAP */
         .shimmer-gold {
             background: linear-gradient(110deg, #b8860b 15%, #d4af37 35%, #fff8dc 50%, #d4af37 65%, #996515 85%);
             background-size: 250% auto;
@@ -46,47 +94,162 @@
             background-clip: text;
             -webkit-text-fill-color: transparent;
             animation: goldShine 3.8s linear infinite;
+            filter: drop-shadow(0 2px 6px rgba(212, 175, 55, 0.25));
         }
-        @keyframes goldShine { to { background-position: 250% center; } }
 
+        @keyframes goldShine {
+            to { background-position: 250% center; }
+        }
+
+        /* CINCIN EMAS BERPUTAR DI COVER */
         .spinning-glow-circle-bg {
-            position: absolute; width: 270px; height: 270px; top: 42%; left: 50%;
-            transform: translate(-50%, -50%); pointer-events: none; z-index: 2;
-            display: flex; justify-content: center; align-items: center;
+            position: absolute;
+            width: 270px;
+            height: 270px;
+            top: 42%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
-        .spinning-ring-svg { width: 100%; height: 100%; animation: spinCircleRef 9s linear infinite; }
-        @keyframes spinCircleRef { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-        .main-wrapper { width: 100%; max-width: 1100px; margin: 0 auto; background-color: var(--cream); position: relative; box-shadow: 0 0 60px rgba(0,0,0,0.85); }
+        .spinning-ring-svg {
+            width: 100%;
+            height: 100%;
+            animation: spinCircleRef 9s linear infinite;
+            filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.8));
+        }
 
-        /* COVER */
+        @keyframes spinCircleRef {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.06); filter: drop-shadow(0 0 28px rgba(255, 235, 120, 1)); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        /* LAYOUT UTAMA RESPONSIF HP & PC */
+        .main-wrapper {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            background-color: var(--cream);
+            position: relative;
+            box-shadow: 0 0 60px rgba(0, 0, 0, 0.85);
+            border-left: 1px solid rgba(212, 175, 55, 0.35);
+            border-right: 1px solid rgba(212, 175, 55, 0.35);
+        }
+
+        /* PAGE 1: COVER */
         #cover {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100vh;
             background: radial-gradient(circle at center, rgba(88, 17, 33, 0.88), rgba(20, 2, 6, 0.98)),
                         url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80') center/cover;
-            color: var(--white); display: flex; justify-content: center; align-items: center; padding: 20px; z-index: 1000;
-            transition: transform 0.8s ease-in-out, opacity 0.8s ease;
+            color: var(--white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 1000;
+            transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
         }
-        #cover.hide { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+
+        #cover.hide {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
 
         .cover-card {
-            width: 100%; max-width: 540px; border: 1.5px solid var(--gold); padding: 45px 25px; border-radius: 16px;
-            background: rgba(30, 3, 9, 0.65); backdrop-filter: blur(6px); text-align: center; box-shadow: 0 0 45px rgba(212, 175, 55, 0.3);
-            position: relative; z-index: 3;
+            width: 100%;
+            max-width: 540px;
+            border: 1.5px solid var(--gold);
+            padding: 45px 25px;
+            border-radius: 16px;
+            background: rgba(30, 3, 9, 0.6);
+            backdrop-filter: blur(6px);
+            text-align: center;
+            box-shadow: 0 0 45px rgba(212, 175, 55, 0.3);
+            position: relative;
+            z-index: 3;
         }
-        .script-title { font-family: 'Great Vibes', cursive; font-size: clamp(2.8rem, 6vw, 4.5rem); margin: 10px 0; }
-        .cinzel-sub { font-family: 'Cinzel', serif; letter-spacing: 4px; font-size: 0.85rem; color: var(--gold); text-transform: uppercase; }
 
-        .guest-box { margin: 20px auto; padding: 12px; border: 1px solid rgba(212,175,55,0.5); border-radius: 8px; background: rgba(212,175,55,0.1); max-width: 350px; }
+        .script-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            line-height: 1.15;
+            margin: 10px 0;
+            position: relative;
+            z-index: 4;
+        }
+
+        .cinzel-sub {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 4px;
+            font-size: clamp(0.75rem, 2vw, 0.95rem);
+            color: var(--gold);
+            text-transform: uppercase;
+            position: relative;
+            z-index: 4;
+        }
+
+        .guest-box {
+            margin: 22px auto;
+            padding: 15px 20px;
+            border: 1px solid rgba(212, 175, 55, 0.6);
+            border-radius: 10px;
+            background: rgba(212, 175, 55, 0.12);
+            max-width: 380px;
+            position: relative;
+            z-index: 4;
+        }
+
         .btn-gold {
-            background: linear-gradient(135deg, #f3e5ab, #d4af37, #aa8c2c); color: var(--burgundy-dark); border: none;
-            padding: 14px 32px; font-family: 'Cinzel', serif; font-weight: 700; font-size: 0.9rem; border-radius: 50px;
-            cursor: pointer; box-shadow: 0 5px 25px rgba(212, 175, 55, 0.55); display: inline-flex; align-items: center; gap: 10px;
+            background: linear-gradient(135deg, #f3e5ab, #d4af37, #aa8c2c);
+            color: var(--burgundy-dark);
+            border: none;
+            padding: 14px 32px;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 25px rgba(212, 175, 55, 0.55);
+            transition: all 0.35s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            position: relative;
+            z-index: 4;
         }
 
-        /* SECTION TIAP HALAMAN */
-        .page-section { padding: 70px 30px; text-align: center; border-bottom: 1px solid rgba(212, 175, 55, 0.25); position: relative; overflow: hidden; }
-        .theme-page-2 { background: radial-gradient(circle at top, #581121 0%, #24040b 100%); color: var(--cream); padding-bottom: 140px; }
+        .btn-gold:hover {
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 8px 30px rgba(255, 230, 128, 0.8);
+        }
+
+        /* NUANSA TIAP PAGE BERBEDA */
+        .page-section {
+            padding: clamp(55px, 8vw, 90px) clamp(20px, 5vw, 60px);
+            text-align: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(35px);
+            transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .page-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .theme-page-2 { background: radial-gradient(circle at top center, #581121 0%, #24040b 100%); color: var(--cream); padding-bottom: 140px; }
         .theme-page-3-4 { background: linear-gradient(135deg, #fbf7f0 0%, #f4eae1 100%); }
         .theme-page-5 { background: radial-gradient(circle at center, #111c2e 0%, #070c14 100%); color: var(--cream); }
         .theme-page-6 { background: linear-gradient(180deg, #faebd7 0%, #f5e6d3 100%); }
@@ -96,51 +259,267 @@
         .theme-page-10 { background: radial-gradient(circle at bottom, #4a0f1d 0%, #170207 100%); color: var(--cream); padding-bottom: 140px; }
 
         .section-content-z { position: relative; z-index: 5; }
-        .divider-ornament { color: var(--gold); font-size: 1.2rem; margin-bottom: 25px; letter-spacing: 6px; }
 
-        .grid-2-col { display: grid; grid-template-columns: 1fr; gap: 25px; max-width: 900px; margin: 0 auto; }
-        @media (min-width: 768px) { .grid-2-col { grid-template-columns: repeat(2, 1fr); } }
+        h2.section-heading {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+            margin-bottom: 8px;
+        }
+
+        .divider-ornament {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            letter-spacing: 6px;
+        }
+
+        .grid-2-col {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .grid-2-col { grid-template-columns: repeat(2, 1fr); }
+        }
 
         .card-luxury {
-            background: var(--white); color: var(--text-dark); border: 1px solid rgba(212, 175, 55, 0.45);
-            border-radius: 16px; padding: 35px 25px; box-shadow: 0 12px 35px rgba(59, 9, 20, 0.08); position: relative;
+            background: var(--white);
+            color: var(--text-dark);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 16px;
+            padding: 35px 25px;
+            box-shadow: 0 12px 35px rgba(59, 9, 20, 0.08);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            animation: floatCard 5s ease-in-out infinite;
         }
-        .circle-photo { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); margin: 0 auto 15px auto; }
-        .profile-name { font-family: 'Cinzel', serif; font-size: 1.3rem; color: var(--burgundy); font-weight: 700; margin-bottom: 5px; }
 
-        /* COUNTDOWN */
-        .countdown-container-wrapper { max-width: 550px; margin: 25px auto 0 auto; overflow: hidden; padding: 10px; cursor: grab; user-select: none; }
-        .countdown-grid { display: flex; gap: 10px; transition: transform 0.4s ease; }
-        .countdown-box { flex: 1 0 calc(25% - 8px); background: linear-gradient(145deg, #1f355c, #0a1322); color: var(--gold-bright); padding: 15px 5px; border-radius: 10px; border: 1px solid var(--gold); }
-        .countdown-number { font-family: 'Cinzel', serif; font-size: 1.5rem; font-weight: 700; }
-        .countdown-label { font-size: 0.65rem; text-transform: uppercase; color: var(--gold); margin-top: 3px; }
-        .swipe-hint { font-size: 0.75rem; color: var(--gold); margin-top: 8px; font-style: italic; opacity: 0.85; }
+        .card-luxury:nth-child(even) { animation-delay: 2.5s; }
 
-        /* Timeline & Galeri */
-        .timeline { max-width: 650px; margin: 0 auto; position: relative; padding-left: 20px; text-align: left; }
-        .timeline-item { position: relative; margin-bottom: 25px; padding: 18px; background: rgba(255,255,255,0.08); border-radius: 10px; border: 1px solid rgba(212,175,55,0.4); color: var(--cream); }
-        .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 850px; margin: 0 auto; }
-        @media (min-width: 768px) { .gallery-grid { grid-template-columns: repeat(4, 1fr); } }
-        .gallery-item { border-radius: 10px; overflow: hidden; border: 2px solid var(--gold); height: 200px; }
-        .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
 
-        input, select, textarea { width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid #d6c3a5; border-radius: 6px; font-family: inherit; }
-        .comment-box { background: rgba(255,253,249,0.1); border-left: 3px solid var(--gold); padding: 10px; border-radius: 6px; margin-bottom: 8px; text-align: left; color: var(--cream); }
+        .card-luxury::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--burgundy), var(--gold), var(--burgundy));
+        }
 
+        .circle-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--gold);
+            padding: 4px;
+            background: var(--white);
+            margin: 0 auto 18px auto;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35);
+            transition: transform 0.5s ease;
+        }
+
+        .circle-photo:hover { transform: scale(1.06) rotate(3deg); }
+
+        .profile-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.35rem;
+            color: var(--burgundy);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        /* COUNTDOWN INTERAKTIF (GESER / PUTAR BERURUTAN) */
+        .countdown-container-wrapper {
+            position: relative;
+            max-width: 580px;
+            margin: 30px auto 0 auto;
+            overflow: hidden;
+            padding: 10px;
+            cursor: grab;
+            user-select: none;
+            touch-action: pan-y;
+        }
+
+        .countdown-container-wrapper:active { cursor: grabbing; }
+
+        .countdown-grid {
+            display: flex;
+            gap: 12px;
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            will-change: transform;
+        }
+
+        .countdown-box {
+            flex: 1 0 calc(25% - 9px);
+            background: linear-gradient(145deg, #1f355c, #0a1322);
+            color: var(--gold-bright);
+            padding: 18px 8px;
+            border-radius: 12px;
+            border: 1px solid var(--gold);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .countdown-number {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            font-weight: 700;
+        }
+
+        .countdown-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+            color: var(--gold);
+        }
+
+        .swipe-hint {
+            font-size: 0.75rem;
+            color: var(--gold);
+            margin-top: 8px;
+            opacity: 0.85;
+            font-style: italic;
+        }
+
+        /* Timeline */
+        .timeline {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            padding-left: 25px;
+            text-align: left;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 6px; top: 5px; bottom: 5px;
+            width: 2px;
+            background: linear-gradient(180deg, var(--gold), #ffffff);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 28px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(5px);
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--cream);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -25px; top: 24px;
+            width: 14px; height: 14px;
+            border-radius: 50%;
+            background: var(--gold);
+            border: 3px solid #382923;
+            box-shadow: 0 0 12px var(--gold);
+        }
+
+        /* Galeri Foto */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .gallery-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid rgba(212, 175, 55, 0.6);
+            height: 210px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover { transform: scale(1.05) rotate(1deg); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .gallery-item img:hover { transform: scale(1.12); }
+
+        /* Form Input */
+        input, select, textarea {
+            width: 100%;
+            padding: 13px 15px;
+            margin-bottom: 14px;
+            border: 1px solid #d6c3a5;
+            border-radius: 8px;
+            background: #fffdf9;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+        }
+
+        .comment-box {
+            background: rgba(255, 253, 249, 0.12);
+            border-left: 3px solid var(--gold);
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            text-align: left;
+            color: var(--cream);
+        }
+
+        /* Tombol Musik Mengambang */
         #music-control {
-            position: fixed; bottom: 20px; right: 20px; background: var(--burgundy); color: var(--gold-bright);
-            border: 2px solid var(--gold); width: 48px; height: 48px; border-radius: 50%;
-            display: flex; justify-content: center; align-items: center; cursor: pointer; z-index: 900;
-            animation: spinDisc 4s linear infinite paused; box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
+            color: var(--gold-bright);
+            border: 2px solid var(--gold);
+            width: 52px; height: 52px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 1050;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            animation: spinDisc 4s linear infinite paused;
         }
-        #music-control.playing { animation-play-state: running; }
-        @keyframes spinDisc { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
-        footer { background: #120105; color: var(--gold-bright); padding: 30px; text-align: center; font-size: 0.85rem; border-top: 1px solid var(--gold); }
+        #music-control.playing { animation-play-state: running; }
+
+        @keyframes spinDisc {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        footer {
+            background: #120105;
+            color: var(--gold-bright);
+            padding: 35px 20px;
+            text-align: center;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.4);
+        }
     </style>
 </head>
 <body>
 
+    <!-- DEFINISI GRADASI EMAS SVG -->
     <svg width="0" height="0" style="position:absolute;">
         <defs>
             <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -148,98 +527,117 @@
                 <stop offset="50%" stop-color="#d4af37" />
                 <stop offset="100%" stop-color="#8c6214" />
             </linearGradient>
-            <linearGradient id="bGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#00f2fe" /><stop offset="100%" stop-color="#4facfe" />
-            </linearGradient>
-            <linearGradient id="bGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#ff758c" /><stop offset="100%" stop-color="#ff7eb3" />
-            </linearGradient>
         </defs>
     </svg>
 
+    <!-- CANVAS KUPU-KUPU CGI BIRU & PINK BERCAHAYA DENGAN JEJAK KABUT & STARDUST -->
+    <canvas id="cgi-butterfly-canvas"></canvas>
+
+    <!-- CAHAYA LIGHTING -->
     <div class="ambient-lighting">
-        <div class="light-orb orb-1" style="position:absolute; width:300px; height:300px; top:-50px; left:-50px; border-radius:50%; background:radial-gradient(circle, rgba(255,236,153,0.2), transparent); filter:blur(20px);"></div>
+        <div class="light-orb orb-1"></div>
+        <div class="light-orb orb-2"></div>
+        <div class="light-orb orb-3"></div>
     </div>
 
-    <div class="magic-butterfly-field" id="magic-butterfly-field"></div>
-
+    <!-- AUDIO LATAR BELAKANG -->
     <audio id="bg-music" loop>
         <source src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3" type="audio/mpeg">
     </audio>
 
-    <div id="music-control" onclick="toggleMusic()">
+    <!-- TOMBOL MUSIK -->
+    <div id="music-control" onclick="toggleMusic()" title="Putar / Hentikan Musik">
         <i class="fa-solid fa-compact-disc fa-lg"></i>
     </div>
 
-    <!-- COVER -->
+    <!-- PAGE 1: COVER -->
     <div id="cover">
         <canvas id="cover-glitter-canvas"></canvas>
+
         <div class="spinning-glow-circle-bg">
             <svg class="spinning-ring-svg" viewBox="0 0 200 200">
                 <circle cx="100" cy="100" r="85" fill="none" stroke="url(#goldGrad)" stroke-width="3.5" stroke-dasharray="15 8 30 8" opacity="0.85"/>
                 <circle cx="100" cy="100" r="70" fill="none" stroke="url(#goldGrad)" stroke-width="2" opacity="0.55"/>
+                <circle cx="100" cy="100" r="55" fill="none" stroke="url(#goldGrad)" stroke-width="4" stroke-dasharray="20 40" opacity="0.9"/>
             </svg>
         </div>
+
         <div class="cover-card">
             <p class="cinzel-sub">The Wedding Of</p>
             <h1 class="script-title shimmer-gold">[Nama Pria] &amp; [Nama Wanita]</h1>
-            <p style="font-size: 0.9rem; letter-spacing: 2px; color: var(--gold-bright); position: relative; z-index: 4;">[Hari, Tanggal Bulan Tahun]</p>
+            <p style="font-size: 0.95rem; letter-spacing: 2px; color: var(--gold-bright); position: relative; z-index: 4;">[Hari, Tanggal Bulan Tahun]</p>
+
             <div class="guest-box">
                 <p style="font-size: 0.8rem; opacity: 0.85;">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
-                <h3 id="guest-name" style="font-size: 1.15rem; color: var(--gold-bright); margin-top: 4px;">Tamu Undangan</h3>
+                <h3 id="guest-name" style="font-size: 1.25rem; color: var(--gold-bright); margin-top: 5px;">Tamu Undangan</h3>
             </div>
+
             <button class="btn-gold" onclick="openInvitation()">
                 <i class="fa-solid fa-envelope-open-text"></i> Buka Undangan
             </button>
         </div>
     </div>
 
-    <!-- MAIN CONTENT -->
+    <!-- KONTEN UTAMA -->
     <div class="main-wrapper">
+
+        <!-- PAGE 2: SALAM & KUTIPAN -->
         <section class="page-section theme-page-2">
             <div class="section-content-z">
-                <p class="cinzel-sub" style="color: var(--gold-bright);">QS. Ar-Rum : 21</p>
+                <p class="cinzel-sub" style="color: var(--gold-bright); font-weight: 700;">QS. Ar-Rum : 21</p>
                 <div class="divider-ornament">✦ ❦ ✦</div>
-                <p style="max-width: 700px; margin: 0 auto; font-style: italic; font-size: 1rem; line-height: 1.8;">
-                    “Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya...”
+                <p style="max-width: 720px; margin: 0 auto; font-style: italic; font-size: 1.02rem; line-height: 1.8; color: var(--cream);">
+                    “Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya diantaramu rasa kasih dan sayang.”
                 </p>
-                <p style="margin-top: 20px; font-weight: 700; color: var(--gold-bright);">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
+                <p style="margin-top: 24px; font-weight: 700; font-size: 1.1rem; color: var(--gold-bright);">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
+                <p style="max-width: 650px; margin: 10px auto 0 auto; font-size: 0.95rem; line-height: 1.6; opacity: 0.9;">
+                    Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan akad dan resepsi pernikahan putra-putri kami:
+                </p>
             </div>
             <canvas class="gold-sea-canvas" id="sea-canvas-1"></canvas>
         </section>
 
+        <!-- PAGE 3 & 4: MEMPELAI PRIA & WANITA -->
         <section class="page-section theme-page-3-4">
-            <h2 class="section-heading shimmer-gold" style="font-family:'Cinzel',serif; font-size:2rem; margin-bottom:10px;">Kedua Mempelai</h2>
+            <h2 class="section-heading shimmer-gold">Kedua Mempelai</h2>
             <div class="divider-ornament">✦ ❦ ✦</div>
+
             <div class="grid-2-col">
                 <div class="card-luxury">
-                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80" alt="Pria" class="circle-photo">
+                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80" alt="Mempelai Pria" class="circle-photo">
                     <h3 class="profile-name">[Nama Lengkap Pria]</h3>
-                    <p style="font-size: 0.85rem; color: var(--burgundy); font-weight: 600;">Putra dari:</p>
-                    <p style="font-size: 0.9rem;">Bapak &amp; Ibu Pria</p>
+                    <p style="font-size: 0.85rem; color: var(--burgundy); font-weight: 600; margin-bottom: 8px;">Putra Pertama dari:</p>
+                    <p style="font-size: 0.92rem;">Bapak [Nama Ayah Pria]<br>&amp; Ibu [Nama Ibu Pria]</p>
                 </div>
+
                 <div class="card-luxury">
-                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Wanita" class="circle-photo">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Mempelai Wanita" class="circle-photo">
                     <h3 class="profile-name">[Nama Lengkap Wanita]</h3>
-                    <p style="font-size: 0.85rem; color: var(--burgundy); font-weight: 600;">Putri dari:</p>
-                    <p style="font-size: 0.9rem;">Bapak &amp; Ibu Wanita</p>
+                    <p style="font-size: 0.85rem; color: var(--burgundy); font-weight: 600; margin-bottom: 8px;">Putri Kedua dari:</p>
+                    <p style="font-size: 0.92rem;">Bapak [Nama Ayah Wanita]<br>&amp; Ibu [Nama Ibu Wanita]</p>
                 </div>
             </div>
         </section>
 
+        <!-- PAGE 5: DETAIL ACARA & COUNTDOWN -->
         <section class="page-section theme-page-5">
-            <h2 class="section-heading shimmer-gold" style="font-family:'Cinzel',serif; font-size:2rem; margin-bottom:10px;">Rangkaian Acara</h2>
+            <h2 class="section-heading shimmer-gold">Rangkaian Acara</h2>
             <div class="divider-ornament">✦ ❦ ✦</div>
+
             <div class="grid-2-col">
-                <div class="card-luxury" style="background:rgba(255,255,255,0.05); color:var(--cream); border-color:var(--gold);">
-                    <h3 style="color:var(--gold-bright); font-family:'Cinzel',serif; margin-bottom:8px;">Akad Nikah</h3>
-                    <p>[Hari, Tanggal Bulan Tahun]</p>
+                <div class="card-luxury" style="background: rgba(255,255,255,0.05); color: var(--cream); border-color: var(--gold);">
+                    <h3 style="color: var(--gold-bright); font-family: 'Cinzel', serif; font-size: 1.25rem; margin-bottom: 10px;">Akad Nikah</h3>
+                    <p style="font-weight: 600; font-size: 1rem;">[Hari, Tanggal Bulan Tahun]</p>
+                    <p style="font-size: 0.92rem; margin-top: 6px; color: #ffd700;">Pukul 08.00 WIB s.d. Selesai</p>
                 </div>
-                <div class="card-luxury" style="background:rgba(255,255,255,0.05); color:var(--cream); border-color:var(--gold);">
-                    <h3 style="color:var(--gold-bright); font-family:'Cinzel',serif; margin-bottom:8px;">Resepsi</h3>
-                    <p>[Hari, Tanggal Bulan Tahun]</p>
+
+                <div class="card-luxury" style="background: rgba(255,255,255,0.05); color: var(--cream); border-color: var(--gold);">
+                    <h3 style="color: var(--gold-bright); font-family: 'Cinzel', serif; font-size: 1.25rem; margin-bottom: 10px;">Resepsi Pernikahan</h3>
+                    <p style="font-weight: 600; font-size: 1rem;">[Hari, Tanggal Bulan Tahun]</p>
+                    <p style="font-size: 0.92rem; margin-top: 6px; color: #ffd700;">Pukul 11.00 - 14.00 WIB</p>
                 </div>
             </div>
+
             <div class="countdown-container-wrapper" id="countdown-wrapper">
                 <div class="countdown-grid" id="countdown-grid-track">
                     <div class="countdown-box"><div id="days" class="countdown-number">00</div><div class="countdown-label">Hari</div></div>
@@ -247,68 +645,117 @@
                     <div class="countdown-box"><div id="minutes" class="countdown-number">00</div><div class="countdown-label">Menit</div></div>
                     <div class="countdown-box"><div id="seconds" class="countdown-number">00</div><div class="countdown-label">Detik</div></div>
                 </div>
-                <p class="swipe-hint">💡 Geser ke kiri / kanan untuk memutar urutan waktu</p>
+                <p class="swipe-hint">💡 Geser kotak ke kiri / kanan untuk memutar urutan waktu</p>
             </div>
         </section>
 
+        <!-- PAGE 6: PETA & PANDUAN LOKASI -->
         <section class="page-section theme-page-6">
-            <h2 class="section-heading shimmer-gold" style="font-family:'Cinzel',serif; font-size:2rem; margin-bottom:10px;">Lokasi</h2>
+            <h2 class="section-heading shimmer-gold">Lokasi &amp; Panduan</h2>
             <div class="divider-ornament">✦ ❦ ✦</div>
-            <div class="card-luxury" style="max-width:650px; margin:0 auto;">
-                <h3 style="color:var(--burgundy); font-family:'Cinzel',serif;">[Nama Gedung / Tempat]</h3>
-                <p style="margin:10px 0 15px;">[Alamat Lengkap Lokasi Acara]</p>
-                <a href="https://maps.google.com" target="_blank" class="btn-gold" style="padding:10px 24px; font-size:0.8rem;">Buka Google Maps</a>
+            <div class="card-luxury" style="max-width: 720px; margin: 0 auto;">
+                <h3 style="color: var(--burgundy); font-family: 'Cinzel', serif; font-size: 1.25rem; margin-bottom: 8px;">[Nama Gedung / Masjid]</h3>
+                <p style="font-size: 0.95rem; margin-bottom: 20px;">[Alamat Lengkap Lokasi Acara, Kota]</p>
+
+                <a href="https://maps.google.com" target="_blank" class="btn-gold" style="margin-bottom: 22px;">
+                    <i class="fa-solid fa-map-location-dot"></i> Buka Google Maps
+                </a>
+
+                <div style="text-align: left; font-size: 0.88rem; background: rgba(212,175,55,0.12); padding: 15px 18px; border-radius: 10px; border: 1px dashed var(--gold);">
+                    <p style="color: var(--burgundy); font-weight: 700;">Panduan &amp; Informasi Tamu:</p>
+                    <p style="margin-top: 6px;">• <strong>Dresscode:</strong> Nuansa Burgundy / Cream / Putih.</p>
+                    <p style="margin-top: 4px;">• Tersedia area parkir luas di halaman utama lokasi acara.</p>
+                </div>
             </div>
         </section>
 
+        <!-- PAGE 7: KISAH CINTA -->
         <section class="page-section theme-page-7">
-            <h2 class="section-heading shimmer-gold" style="font-family:'Cinzel',serif; font-size:2rem; margin-bottom:10px;">Kisah Cinta</h2>
+            <h2 class="section-heading shimmer-gold">Kisah Cinta Kami</h2>
             <div class="divider-ornament">✦ ❦ ✦</div>
             <div class="timeline">
-                <div class="timeline-item"><p style="font-weight:700; color:var(--gold-bright);">Awal Bertemu</p><p style="font-size:0.88rem; margin-top:4px;">Berawal dari perkenalan sederhana hingga menumbuhkan komitmen.</p></div>
-                <div class="timeline-item"><p style="font-weight:700; color:var(--gold-bright);">Menuju Ikatan Suci</p><p style="font-size:0.88rem; margin-top:4px;">Memantapkan hati melangkah ke jenjang pernikahan.</p></div>
+                <div class="timeline-item">
+                    <p style="font-size: 0.85rem; color: var(--gold-bright); font-weight: 700;">[Tahun / Bulan Awal Kenal]</p>
+                    <p style="font-size: 0.9rem; margin-top: 5px; line-height: 1.6;">Pertama kali bertemu di [Lokasi Pertemuan], berawal dari perkenalan sederhana hingga tumbuh rasa saling menghargai.</p>
+                </div>
+                <div class="timeline-item">
+                    <p style="font-size: 0.85rem; color: var(--gold-bright); font-weight: 700;">[Tahun Lamaran / Khitbah]</p>
+                    <p style="font-size: 0.9rem; margin-top: 5px; line-height: 1.6;">Dengan niat tulus dan restu kedua orang tua, kami melangkah ke jenjang khitbah sebagai tanda keseriusan.</p>
+                </div>
+                <div class="timeline-item">
+                    <p style="font-size: 0.85rem; color: var(--gold-bright); font-weight: 700;">[Hari Pernikahan]</p>
+                    <p style="font-size: 0.9rem; margin-top: 5px; line-height: 1.6;">Insya Allah hari ini kami mengikat janji suci pernikahan untuk membangun keluarga sakinah, mawaddah, warahmah.</p>
+                </div>
             </div>
         </section>
 
+        <!-- PAGE 8: GALERI FOTO -->
         <section class="page-section theme-page-8">
-            <h2 class="section-heading shimmer-gold" style="font-family:'Cinzel',serif; font-size:2rem; margin-bottom:10px;">Galeri Momen</h2>
+            <h2 class="section-heading shimmer-gold">Galeri Momen</h2>
             <div class="divider-ornament">✦ ❦ ✦</div>
             <div class="gallery-grid">
-                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=500&q=80" alt="1"></div>
-                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=500&q=80" alt="2"></div>
-                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=500&q=80" alt="3"></div>
-                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=500&q=80" alt="4"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=500&q=80" alt="Galeri 1"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=500&q=80" alt="Galeri 2"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=500&q=80" alt="Galeri 3"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=500&q=80" alt="Galeri 4"></div>
             </div>
         </section>
 
+        <!-- PAGE 9: RSVP & AMPLOP DIGITAL -->
         <section class="page-section theme-page-9">
-            <h2 class="section-heading shimmer-gold" style="font-family:'Cinzel',serif; font-size:2rem; margin-bottom:10px;">RSVP &amp; Amplop Digital</h2>
+            <h2 class="section-heading shimmer-gold">RSVP &amp; Tanda Kasih</h2>
             <div class="divider-ornament">✦ ❦ ✦</div>
+
             <div class="grid-2-col">
-                <div class="card-luxury" style="text-align:left;">
-                    <h3 style="color:var(--burgundy); font-family:'Cinzel',serif; margin-bottom:10px; text-align:center;">Konfirmasi Kehadiran</h3>
-                    <input type="text" id="rsvp-name" placeholder="Nama Tamu">
-                    <select id="rsvp-status"><option>Hadir</option><option>Berhalangan</option></select>
-                    <button class="btn-gold" style="width:100%; justify-content:center;" onclick="alert('Terima kasih konfirmasinya!')">Kirim</button>
+                <div class="card-luxury" style="text-align: left;">
+                    <h3 style="color: var(--burgundy); font-family: 'Cinzel', serif; font-size: 1.15rem; margin-bottom: 14px; text-align: center;">Konfirmasi Kehadiran</h3>
+                    <input type="text" id="rsvp-name" placeholder="Nama Lengkap Tamu">
+                    <select id="rsvp-status">
+                        <option value="Hadir">Insya Allah Hadir</option>
+                        <option value="Tidak Hadir">Berhalangan Hadir</option>
+                    </select>
+                    <button class="btn-gold" style="width: 100%;" onclick="sendRSVP()">Kirim Konfirmasi</button>
                 </div>
-                <div class="card-luxury" style="text-align:left;">
-                    <h3 style="color:var(--burgundy); font-family:'Cinzel',serif; margin-bottom:10px;">Amplop Digital</h3>
-                    <p style="font-size:0.85rem; margin-bottom:10px;">BCA: <strong>[Nomor Rekening]</strong> a.n. [Nama]</p>
+
+                <div class="card-luxury">
+                    <h3 style="color: var(--burgundy); font-family: 'Cinzel', serif; font-size: 1.15rem; margin-bottom: 10px;">Amplop Digital</h3>
+                    <p style="font-size: 0.86rem; margin-bottom: 15px; line-height: 1.5;">Doa restu Anda adalah karunia terindah bagi kami. Namun jika memberi adalah ungkapan tanda kasih, dapat melalui rekening berikut:</p>
+
+                    <div style="background: rgba(212,175,55,0.12); border: 1px solid var(--gold); padding: 14px; border-radius: 10px;">
+                        <p style="font-size: 0.9rem; font-weight: 700; color: var(--burgundy);">BCA - <span id="rek-num">[Nomor Rekening]</span></p>
+                        <p style="font-size: 0.85rem; margin: 4px 0 10px 0;">a.n. [Nama Pemilik Rekening]</p>
+                        <button class="btn-gold" style="padding: 8px 18px; font-size: 0.78rem;" onclick="copyRek()">
+                            <i class="fa-regular fa-copy"></i> Salin No. Rekening
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>
 
+        <!-- PAGE 10: UCAPAN & PENUTUP -->
         <section class="page-section theme-page-10">
             <div class="section-content-z">
-                <h2 class="section-heading shimmer-gold" style="font-family:'Cinzel',serif; font-size:2rem; margin-bottom:10px;">Ucapan &amp; Doa</h2>
+                <h2 class="section-heading shimmer-gold">Ucapan &amp; Doa Restu</h2>
                 <div class="divider-ornament">✦ ❦ ✦</div>
-                <div class="card-luxury" style="max-width:650px; margin:0 auto; text-align:left; background:rgba(255,255,255,0.06); color:var(--cream); border-color:var(--gold);">
+
+                <div class="card-luxury" style="max-width: 680px; margin: 0 auto; text-align: left; background: rgba(255,255,255,0.06); color: var(--cream); border-color: var(--gold);">
                     <input type="text" id="wish-name" placeholder="Nama Anda" style="background:#fff; color:#333;">
-                    <textarea id="wish-text" rows="3" placeholder="Tulis ucapan..." style="background:#fff; color:#333;"></textarea>
-                    <button class="btn-gold" style="width:100%; justify-content:center;" onclick="alert('Ucapan terkirim!')">Kirim Ucapan</button>
+                    <textarea id="wish-text" rows="3" placeholder="Tuliskan ucapan selamat &amp; doa restu untuk kedua mempelai..." style="background:#fff; color:#333;"></textarea>
+                    <button class="btn-gold" style="width: 100%;" onclick="postWish()">Kirim Ucapan</button>
+
+                    <div id="wishes-container" style="margin-top: 22px; max-height: 220px; overflow-y: auto;">
+                        <div class="comment-box">
+                            <p style="font-size: 0.85rem; font-weight: 700; color: var(--gold-bright);">Ahmad Fauzi</p>
+                            <p style="font-size: 0.85rem; margin-top: 4px;">Barakallahu lakuma wa baraka 'alaikuma. Semoga menjadi keluarga sakinah mawaddah warahmah!</p>
+                        </div>
+                    </div>
                 </div>
-                <p style="margin-top:30px; font-family:'Cinzel',serif; font-weight:700; color:var(--gold-bright);">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
-                <p class="script-title shimmer-gold" style="font-size:2.5rem; margin-top:10px;">[Nama Pria] &amp; [Nama Wanita]</p>
+
+                <p style="max-width: 620px; margin: 35px auto 0 auto; font-size: 0.95rem; line-height: 1.7; color: var(--cream);">
+                    Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.
+                </p>
+                <p style="font-family: 'Cinzel', serif; font-weight: 700; color: var(--gold-bright); margin-top: 15px;">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
+                <p class="script-title shimmer-gold" style="font-size: 2.8rem; margin-top: 15px;">[Nama Pria] &amp; [Nama Wanita]</p>
             </div>
             <canvas class="gold-sea-canvas" id="sea-canvas-2"></canvas>
         </section>
@@ -319,107 +766,539 @@
     </div>
 
     <script>
-        // Kupu-Kupu Magis
-        const magicField = document.getElementById('magic-butterfly-field');
-        const bSvg = `<svg viewBox="0 0 64 64"><path d="M32 30 C22 10, 4 12, 8 30 C10 40, 24 38, 32 34 C40 38, 54 40, 56 30 C60 12, 42 10, 32 30 Z" fill="url(#bGrad)"/><path d="M32 34 C22 38, 12 50, 20 56 C26 60, 30 46, 32 38 C34 46, 38 60, 44 56 C52 50, 42 38, 32 34 Z" fill="url(#bGrad2)"/></svg>`;
-        for (let i = 0; i < 7; i++) {
-            const el = document.createElement('div');
-            el.className = 'magical-butterfly';
-            el.innerHTML = bSvg;
-            el.style.top = (Math.random() * 80 + 10) + 'vh';
-            el.style.animationDuration = (Math.random() * 10 + 12) + 's';
-            el.style.animationDelay = (Math.random() * 6) + 's';
-            el.style.width = el.style.height = (Math.random() * 12 + 24) + 'px';
-            magicField.appendChild(el);
-        }
+        /* ==============================================================
+           1. ENGINE KUPU-KUPU CGI BIRU & PINK BERCAHAYA (PERSIS VIDEO REF)
+           ============================================================== */
+        const bfCanvas = document.getElementById('cgi-butterfly-canvas');
+        const bfCtx = bfCanvas.getContext('2d');
 
-        // Glitter Canvas Cover
-        const gCanvas = document.getElementById('cover-glitter-canvas');
-        const gCtx = gCanvas.getContext('2d');
-        function resizeG() { gCanvas.width = window.innerWidth; gCanvas.height = window.innerHeight; }
-        window.addEventListener('resize', resizeG); resizeG();
-        let gParts = Array.from({length: 100}, () => ({
-            x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
-            size: Math.random() * 3 + 1, speedY: (Math.random() - 0.5) * 0.8
-        }));
-        function drawG() {
-            gCtx.clearRect(0, 0, gCanvas.width, gCanvas.height);
-            gCtx.fillStyle = '#ffd700';
-            gParts.forEach(p => {
-                p.y += p.speedY; if(p.y < 0) p.y = gCanvas.height; if(p.y > gCanvas.height) p.y = 0;
-                gCtx.fillRect(p.x, p.y, p.size, p.size);
-            });
-            requestAnimationFrame(drawG);
+        function resizeBfCanvas() {
+            bfCanvas.width = window.innerWidth;
+            bfCanvas.height = window.innerHeight;
         }
-        drawG();
+        window.addEventListener('resize', resizeBfCanvas);
+        resizeBfCanvas();
 
-        // Gold Sea Canvas
-        function initSea(id) {
-            const canvas = document.getElementById(id);
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            let t = 0;
-            function draw() {
-                canvas.width = canvas.parentElement.offsetWidth; canvas.height = 180;
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                t += 0.03;
-                for (let r = 0; r < 8; r++) {
-                    ctx.fillStyle = r % 2 === 0 ? 'rgba(212,175,55,0.6)' : 'rgba(255,240,170,0.8)';
-                    for (let c = 0; c < canvas.width; c += 20) {
-                        let y = 100 + r * 12 + Math.sin(c * 0.05 + t + r) * 8;
-                        ctx.fillRect(c, y, 2.5, 2.5);
+        const mistPuffs = [];
+        const glitterSparks = [];
+        const butterflies = [];
+
+        const BF_THEMES = {
+            blue: {
+                core: '#ffffff',
+                inner: '#90f0ff',
+                outer: '#0095ff',
+                glow: 'rgba(0, 170, 255, 0.9)',
+                mist: 'rgba(15, 130, 255,',
+                halo: 'rgba(10, 35, 90,',
+                spark: ['#ffffff', '#a8f5ff', '#38b6ff']
+            },
+            pink: {
+                core: '#ffffff',
+                inner: '#ffb3f6',
+                outer: '#d41cff',
+                glow: 'rgba(230, 50, 255, 0.9)',
+                mist: 'rgba(220, 45, 240,',
+                halo: 'rgba(85, 15, 95,',
+                spark: ['#ffffff', '#ffc2f9', '#f042ff']
+            }
+        };
+
+        class CgiButterfly {
+            constructor(type, pairOffset = 0) {
+                this.type = type;
+                this.theme = BF_THEMES[type];
+                this.pairOffset = pairOffset;
+                this.reset(true);
+            }
+
+            reset(initial = false) {
+                const w = bfCanvas.width;
+                const h = bfCanvas.height;
+                const fromLeft = Math.random() < 0.5;
+
+                this.x = initial ? Math.random() * w : (fromLeft ? -40 : w + 40);
+                this.y = h * (0.2 + Math.random() * 0.65);
+
+                const baseSpeed = 1.4 + Math.random() * 1.1;
+                this.vx = fromLeft ? baseSpeed : -baseSpeed;
+                this.vy = -0.35 - Math.random() * 0.5;
+
+                this.time = Math.random() * 100;
+                this.waveFreq = 0.022 + Math.random() * 0.015;
+                this.waveAmp = 1.4 + Math.random() * 1.4;
+                this.flapSpeed = 0.28 + Math.random() * 0.08;
+                this.scale = 0.78 + Math.random() * 0.35;
+                this.burstTimer = 25; // Efek percikan awal saat muncul
+            }
+
+            update() {
+                this.time += 1;
+
+                // Gerakan melengkung S-curve organik seperti menari di udara
+                const curveY = Math.sin(this.time * this.waveFreq + this.pairOffset) * this.waveAmp;
+                const curveX = Math.cos(this.time * this.waveFreq * 0.7 + this.pairOffset) * 0.45;
+
+                this.x += this.vx + curveX;
+                this.y += this.vy + curveY;
+
+                // Percikan awal saat baru muncul
+                if (this.burstTimer > 0) {
+                    this.burstTimer--;
+                    for (let i = 0; i < 3; i++) {
+                        glitterSparks.push(new GlitterSpark(this.x, this.y, this.theme, true));
                     }
                 }
-                requestAnimationFrame(draw);
-            }
-            draw();
-        }
-        initSea('sea-canvas-1'); initSea('sea-canvas-2');
 
-        // Countdown Swipe
-        const track = document.getElementById('countdown-grid-track');
-        let startX = 0, isDrag = false, trans = 0;
-        track.addEventListener('pointerdown', e => { isDrag = true; startX = e.clientX; });
-        window.addEventListener('pointermove', e => { if(!isDrag) return; trans = e.clientX - startX; track.style.transform = `translateX(${trans}px)`; });
-        window.addEventListener('pointerup', () => {
-            if(!isDrag) return; isDrag = false;
-            if(trans < -50) track.appendChild(track.firstElementChild);
-            else if(trans > 50) track.insertBefore(track.lastElementChild, track.firstElementChild);
-            trans = 0; track.style.transform = 'translateX(0px)';
+                // Emisi jejak kabut cahaya (luminous mist trail)
+                if (this.time % 2 === 0) {
+                    mistPuffs.push(new MistPuff(this.x, this.y, this.theme));
+                }
+
+                // Emisi butiran stardust glitter dari sayap
+                for (let i = 0; i < 2; i++) {
+                    glitterSparks.push(new GlitterSpark(
+                        this.x + (Math.random() - 0.5) * 16,
+                        this.y + (Math.random() - 0.5) * 16,
+                        this.theme,
+                        false
+                    ));
+                }
+
+                // Reset jika keluar layar
+                const margin = 120;
+                if (this.x < -margin || this.x > bfCanvas.width + margin || this.y < -margin || this.y > bfCanvas.height + margin) {
+                    this.reset(false);
+                }
+            }
+
+            draw(ctx) {
+                const angle = Math.atan2(this.vy + Math.sin(this.time * this.waveFreq + this.pairOffset) * this.waveAmp, this.vx);
+                const flap = Math.sin(this.time * this.flapSpeed); // -1 sampai 1
+                const wingSpread = 0.35 + Math.abs(flap) * 0.65;
+                const wingTilt = flap * 0.35;
+
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(angle);
+                ctx.scale(this.scale, this.scale);
+
+                // Halo kontras lembut agar tetap bercahaya di background terang maupun gelap
+                const bgGlow = ctx.createRadialGradient(0, 0, 2, 0, 0, 34);
+                bgGlow.addColorStop(0, this.theme.glow);
+                bgGlow.addColorStop(0.55, this.theme.halo + '0.28)');
+                bgGlow.addColorStop(1, 'transparent');
+                ctx.fillStyle = bgGlow;
+                ctx.beginPath();
+                ctx.arc(0, 0, 34, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.globalCompositeOperation = 'lighter';
+                ctx.shadowBlur = 16;
+                ctx.shadowColor = this.theme.outer;
+
+                // Gambar sayap belakang & depan dengan perspektif 3D
+                this.drawWingPair(ctx, wingSpread * 0.82, wingTilt - 0.15, 0.72);
+                this.drawWingPair(ctx, wingSpread, wingTilt, 1.0);
+
+                // Inti tubuh kupu-kupu putih bercahaya
+                ctx.fillStyle = this.theme.core;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, 11, 2.3, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            drawWingPair(ctx, spread, tilt, opacityScale) {
+                ctx.save();
+                ctx.scale(1, spread);
+                ctx.rotate(tilt);
+
+                const wingGrad = ctx.createLinearGradient(0, 0, -14, -26);
+                wingGrad.addColorStop(0, this.theme.core);
+                wingGrad.addColorStop(0.45, this.theme.inner);
+                wingGrad.addColorStop(1, this.theme.outer);
+
+                ctx.fillStyle = wingGrad;
+                ctx.globalAlpha = 0.88 * opacityScale;
+
+                // Sayap Atas (Forewing)
+                ctx.beginPath();
+                ctx.moveTo(4, 0);
+                ctx.bezierCurveTo(14, -18, -4, -34, -14, -22);
+                ctx.bezierCurveTo(-20, -14, -10, -4, -2, 0);
+                ctx.closePath();
+                ctx.fill();
+
+                // Sayap Bawah (Hindwing)
+                ctx.beginPath();
+                ctx.moveTo(-1, 0);
+                ctx.bezierCurveTo(-12, -16, -25, -14, -22, -4);
+                ctx.bezierCurveTo(-19, 3, -9, 2, -3, 0);
+                ctx.closePath();
+                ctx.fill();
+
+                // Urat sayap bercahaya
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+                ctx.lineWidth = 0.8;
+                ctx.beginPath();
+                ctx.moveTo(2, -1);
+                ctx.quadraticCurveTo(3, -14, -8, -22);
+                ctx.moveTo(-1, -1);
+                ctx.quadraticCurveTo(-8, -9, -17, -7);
+                ctx.stroke();
+
+                ctx.restore();
+            }
+        }
+
+        class MistPuff {
+            constructor(x, y, theme) {
+                this.x = x;
+                this.y = y;
+                this.theme = theme;
+                this.radius = 6 + Math.random() * 6;
+                this.maxRadius = 26 + Math.random() * 14;
+                this.vx = (Math.random() - 0.5) * 0.45;
+                this.vy = (Math.random() - 0.5) * 0.45 - 0.15;
+                this.alpha = 0.34;
+                this.decay = 0.0055 + Math.random() * 0.003;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.radius < this.maxRadius) this.radius += 0.35;
+                this.alpha -= this.decay;
+            }
+
+            draw(ctx) {
+                if (this.alpha <= 0) return;
+                ctx.save();
+                const grad = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.radius);
+                grad.addColorStop(0, this.theme.mist + (this.alpha * 0.9) + ')');
+                grad.addColorStop(0.5, this.theme.mist + (this.alpha * 0.4) + ')');
+                grad.addColorStop(1, 'transparent');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class GlitterSpark {
+            constructor(x, y, theme, isBurst) {
+                this.x = x;
+                this.y = y;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = isBurst ? (Math.random() * 2.5 + 0.5) : (Math.random() * 0.6 + 0.1);
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed + (isBurst ? 0 : 0.12);
+                this.size = isBurst ? (Math.random() * 2.4 + 1) : (Math.random() * 1.9 + 0.6);
+                this.alpha = 1;
+                this.decay = isBurst ? 0.025 : (0.012 + Math.random() * 0.012);
+                this.color = theme.spark[Math.floor(Math.random() * theme.spark.length)];
+                this.twinkleOffset = Math.random() * 10;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+            }
+
+            draw(ctx) {
+                if (this.alpha <= 0) return;
+                const twinkle = 0.5 + 0.5 * Math.sin(Date.now() * 0.02 + this.twinkleOffset);
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.alpha * twinkle);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 8;
+                ctx.shadowColor = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // Buat 2 pasang kupu-kupu (biru & pink menari berpasangan) + 2 kupu-kupu acak
+        butterflies.push(new CgiButterfly('blue', 0));
+        butterflies.push(new CgiButterfly('pink', Math.PI));
+        butterflies.push(new CgiButterfly('blue', 1.5));
+        butterflies.push(new CgiButterfly('pink', 4.5));
+
+        function animateCgiButterflies() {
+            bfCtx.clearRect(0, 0, bfCanvas.width, bfCanvas.height);
+
+            for (let i = mistPuffs.length - 1; i >= 0; i--) {
+                mistPuffs[i].update();
+                mistPuffs[i].draw(bfCtx);
+                if (mistPuffs[i].alpha <= 0) mistPuffs.splice(i, 1);
+            }
+
+            for (let i = glitterSparks.length - 1; i >= 0; i--) {
+                glitterSparks[i].update();
+                glitterSparks[i].draw(bfCtx);
+                if (glitterSparks[i].alpha <= 0) glitterSparks.splice(i, 1);
+            }
+
+            butterflies.forEach(bf => {
+                bf.update();
+                bf.draw(bfCtx);
+            });
+
+            requestAnimationFrame(animateCgiButterflies);
+        }
+        animateCgiButterflies();
+
+        /* ==============================================================
+           2. ANIMASI PUSARAN GLITTER DI COVER
+           ============================================================== */
+        const glitterCanvas = document.getElementById('cover-glitter-canvas');
+        const gCtx = glitterCanvas.getContext('2d');
+        let gParticles = [];
+
+        function resizeGlitter() {
+            glitterCanvas.width = window.innerWidth;
+            glitterCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeGlitter);
+        resizeGlitter();
+
+        class GlitterParticle {
+            constructor() { this.reset(); }
+            reset() {
+                this.angle = Math.random() * Math.PI * 2;
+                this.radius = Math.random() * (Math.min(glitterCanvas.width, glitterCanvas.height) * 0.45) + 40;
+                this.speed = (Math.random() * 0.008 + 0.003) * (Math.random() < 0.5 ? 1 : -1);
+                this.size = Math.random() * 4 + 1;
+                this.isBokeh = Math.random() > 0.72;
+                this.alpha = Math.random() * 0.8 + 0.2;
+                this.twinkleSpeed = Math.random() * 0.04 + 0.01;
+                this.colors = ['#fff6cc', '#ffd700', '#ffb703', '#ff9e00', '#ffffff'];
+                this.color = this.colors[Math.floor(Math.random() * this.colors.length)];
+                this.offsetY = (Math.random() - 0.5) * 80;
+            }
+            update() {
+                this.angle += this.speed;
+                this.alpha += Math.sin(Date.now() * this.twinkleSpeed) * 0.02;
+                if (this.alpha < 0.15) this.alpha = 0.15;
+                if (this.alpha > 1) this.alpha = 1;
+            }
+            draw() {
+                const cx = glitterCanvas.width / 2;
+                const cy = glitterCanvas.height / 2;
+                const x = cx + Math.cos(this.angle) * this.radius * 1.15;
+                const y = cy + Math.sin(this.angle) * (this.radius * 0.65) + this.offsetY;
+
+                gCtx.save();
+                gCtx.globalAlpha = this.alpha;
+                if (this.isBokeh) {
+                    const grad = gCtx.createRadialGradient(x, y, 0, x, y, this.size * 2.5);
+                    grad.addColorStop(0, this.color);
+                    grad.addColorStop(1, 'transparent');
+                    gCtx.fillStyle = grad;
+                    gCtx.beginPath();
+                    gCtx.arc(x, y, this.size * 2.5, 0, Math.PI * 2);
+                    gCtx.fill();
+                } else {
+                    gCtx.fillStyle = this.color;
+                    gCtx.shadowBlur = 10;
+                    gCtx.shadowColor = '#ffd700';
+                    gCtx.fillRect(x, y, this.size, this.size);
+                }
+                gCtx.restore();
+            }
+        }
+
+        for (let i = 0; i < 140; i++) gParticles.push(new GlitterParticle());
+
+        function animateGlitter() {
+            gCtx.clearRect(0, 0, glitterCanvas.width, glitterCanvas.height);
+            gParticles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateGlitter);
+        }
+        animateGlitter();
+
+        /* ==============================================================
+           3. ANIMASI GELOMBANG PARTIKEL DEBU EMAS (GOLD SEA)
+           ============================================================== */
+        function initGoldSea(canvasId) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let time = 0;
+
+            function resizeSea() {
+                canvas.width = canvas.parentElement.offsetWidth;
+                canvas.height = 200;
+            }
+            window.addEventListener('resize', resizeSea);
+            resizeSea();
+
+            function drawSea() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                time += 0.025;
+
+                const sunGrad = ctx.createRadialGradient(canvas.width / 2, 30, 5, canvas.width / 2, 30, 180);
+                sunGrad.addColorStop(0, 'rgba(255, 215, 80, 0.35)');
+                sunGrad.addColorStop(1, 'transparent');
+                ctx.fillStyle = sunGrad;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                const rows = 14;
+                const cols = Math.floor(canvas.width / 14);
+                for (let r = 0; r < rows; r++) {
+                    const depth = r / rows;
+                    const baseY = 75 + depth * 115;
+                    for (let c = 0; c < cols; c++) {
+                        const x = (c / cols) * canvas.width + (r % 2) * 7;
+                        const wave1 = Math.sin(c * 0.14 + time + r * 0.45) * (10 + depth * 12);
+                        const wave2 = Math.cos(c * 0.08 - time * 0.8 + r) * 6;
+                        const y = baseY + wave1 + wave2;
+
+                        const size = (1 + depth * 2.4) * (0.7 + 0.5 * Math.sin(time * 2 + c + r));
+                        ctx.beginPath();
+                        ctx.arc(x, y, Math.max(0.6, size), 0, Math.PI * 2);
+                        ctx.fillStyle = depth > 0.75 ? 'rgba(255, 240, 170, 0.85)' : 'rgba(212, 175, 55, 0.65)';
+                        ctx.fill();
+                    }
+                }
+                requestAnimationFrame(drawSea);
+            }
+            drawSea();
+        }
+        initGoldSea('sea-canvas-1');
+        initGoldSea('sea-canvas-2');
+
+        /* ==============================================================
+           4. COUNTDOWN TIMER INTERAKTIF (GESER / ROTASI BERURUTAN)
+           ============================================================== */
+        const gridTrack = document.getElementById('countdown-grid-track');
+        let startX = 0;
+        let currentTranslate = 0;
+        let isDragging = false;
+
+        gridTrack.addEventListener('pointerdown', (e) => {
+            isDragging = true;
+            startX = e.clientX;
+            gridTrack.style.transition = 'none';
         });
 
-        // Buka Undangan Utama
+        window.addEventListener('pointermove', (e) => {
+            if (!isDragging) return;
+            currentTranslate = e.clientX - startX;
+            gridTrack.style.transform = `translateX(${currentTranslate}px)`;
+        });
+
+        window.addEventListener('pointerup', () => {
+            if (!isDragging) return;
+            isDragging = false;
+            gridTrack.style.transition = 'transform 0.4s cubic-bezier(0.25, 1, 0.5, 1)';
+
+            if (currentTranslate < -60) {
+                gridTrack.appendChild(gridTrack.firstElementChild);
+            } else if (currentTranslate > 60) {
+                gridTrack.insertBefore(gridTrack.lastElementChild, gridTrack.firstElementChild);
+            }
+
+            currentTranslate = 0;
+            gridTrack.style.transform = 'translateX(0px)';
+        });
+
+        /* ==============================================================
+           5. SCROLL REVEAL ANTAR HALAMAN
+           ============================================================== */
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.page-section').forEach(section => observer.observe(section));
+
+        /* ==============================================================
+           6. BUKA UNDANGAN, MUSIK, NAMA TAMU, COUNTDOWN, RSVP & UCAPAN
+           ============================================================== */
         function openInvitation() {
             const cover = document.getElementById('cover');
             cover.classList.add('hide');
+
             const music = document.getElementById('bg-music');
             const btn = document.getElementById('music-control');
-            music.play().then(() => btn.classList.add('playing')).catch(e => console.log(e));
+            if (music) {
+                music.play().then(() => {
+                    btn.classList.add('playing');
+                }).catch(() => {});
+            }
         }
 
         function toggleMusic() {
             const music = document.getElementById('bg-music');
             const btn = document.getElementById('music-control');
-            if(music.paused) { music.play(); btn.classList.add('playing'); }
-            else { music.pause(); btn.classList.remove('playing'); }
+            if (music.paused) {
+                music.play();
+                btn.classList.add('playing');
+            } else {
+                music.pause();
+                btn.classList.remove('playing');
+            }
         }
 
-        // Nama Tamu URL
-        const params = new URLSearchParams(window.location.search);
-        const gName = params.get('to');
-        if(gName) document.getElementById('guest-name').innerText = gName;
+        const urlParams = new URLSearchParams(window.location.search);
+        const guestName = urlParams.get('to');
+        if (guestName) {
+            document.getElementById('guest-name').innerText = guestName;
+        }
 
-        // Countdown Timer
-        const target = new Date("2026-12-31T08:00:00").getTime();
+        const targetDate = new Date("2026-12-31T08:00:00").getTime();
         setInterval(() => {
-            const dist = target - new Date().getTime();
-            if(dist > 0) {
-                document.getElementById('days').innerText = Math.floor(dist / 86400000);
-                document.getElementById('hours').innerText = Math.floor((dist % 86400000) / 3600000);
-                document.getElementById('minutes').innerText = Math.floor((dist % 3600000) / 60000);
-                document.getElementById('seconds').innerText = Math.floor((dist % 60000) / 1000);
+            const distance = targetDate - new Date().getTime();
+            if (distance > 0) {
+                document.getElementById('days').innerText = Math.floor(distance / (1000 * 60 * 60 * 24));
+                document.getElementById('hours').innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById('minutes').innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById('seconds').innerText = Math.floor((distance % (1000 * 60)) / 1000);
             }
         }, 1000);
+
+        function copyRek() {
+            const rek = document.getElementById('rek-num').innerText;
+            navigator.clipboard.writeText(rek).then(() => {
+                alert('Nomor rekening berhasil disalin: ' + rek);
+            });
+        }
+
+        function sendRSVP() {
+            const name = document.getElementById('rsvp-name').value;
+            if (name) {
+                alert('Terima kasih ' + name + ', konfirmasi kehadiran Anda telah dicatat.');
+                document.getElementById('rsvp-name').value = '';
+            } else {
+                alert('Silakan masukkan nama Anda terlebih dahulu.');
+            }
+        }
+
+        function postWish() {
+            const name = document.getElementById('wish-name').value;
+            const text = document.getElementById('wish-text').value;
+            if (name && text) {
+                const container = document.getElementById('wishes-container');
+                const newComment = document.createElement('div');
+                newComment.className = 'comment-box';
+                newComment.innerHTML = '<p style="font-size: 0.85rem; font-weight: 700; color: var(--gold-bright);">' + name + '</p><p style="font-size: 0.85rem; margin-top: 4px;">' + text + '</p>';
+                container.prepend(newComment);
+                document.getElementById('wish-name').value = '';
+                document.getElementById('wish-text').value = '';
+            } else {
+                alert('Mohon isi nama dan pesan ucapan Anda.');
+            }
+        }
     </script>
 </body>
 </html>
