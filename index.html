@@ -12,10 +12,8 @@
         :root {
             --burgundy-dark: #24040b;
             --burgundy: #581121;
-            --burgundy-light: #7c1930;
             --gold: #d4af37;
             --gold-bright: #fff3b8;
-            --gold-deep: #9e7b1c;
             --cream: #fcf8f2;
             --text-dark: #2c1e21;
             --white: #ffffff;
@@ -39,7 +37,54 @@
             position: relative;
         }
 
-        /* CANVAS ANIMASI PARTIKEL EMAS */
+        /* =========================================
+           ANIMASI KUPU-KUPU MAGIS BEREKOR PARTIKEL (REF VIDEO)
+           ========================================= */
+        .magic-butterfly-field {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 70;
+            overflow: hidden;
+        }
+
+        .magical-butterfly {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            will-change: transform;
+            animation: flyMagicalPath linear infinite;
+        }
+
+        .magical-butterfly svg {
+            width: 100%;
+            height: 100%;
+            animation: flapFast 0.3s ease-in-out infinite alternate;
+            filter: drop-shadow(0 0 10px currentColor);
+        }
+
+        @keyframes flapFast {
+            0% { transform: scaleX(1) rotate(0deg); }
+            100% { transform: scaleX(0.2) rotate(8deg); }
+        }
+
+        @keyframes flyMagicalPath {
+            0% {
+                transform: translate(-10vw, 100vh) scale(0.7) rotate(20deg);
+                opacity: 0;
+            }
+            15% { opacity: 0.95; }
+            50% {
+                transform: translate(45vw, 40vh) scale(1.1) rotate(-25deg);
+            }
+            85% { opacity: 0.95; }
+            100% {
+                transform: translate(110vw, -15vh) scale(0.8) rotate(35deg);
+                opacity: 0;
+            }
+        }
+
+        /* CANVAS PUSARAN GLITTER DI COVER */
         #cover-glitter-canvas {
             position: absolute;
             top: 0; left: 0;
@@ -57,7 +102,7 @@
             opacity: 0.85;
         }
 
-        /* EFEK CAHAYA LIGHTING KEEMASAN */
+        /* CAHAYA LIGHTING */
         .ambient-lighting {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -84,54 +129,9 @@
             100% { transform: translate(-20px, 20px) scale(0.95); opacity: 0.65; }
         }
 
-        /* ANIMASI KUPU-KUPU TERBANG */
-        .butterfly-container {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none;
-            z-index: 60;
-            overflow: hidden;
-        }
-
-        .butterfly {
-            position: absolute;
-            width: 26px;
-            height: 26px;
-            opacity: 0.85;
-            filter: drop-shadow(0 0 8px rgba(255, 223, 100, 0.9));
-            animation: flyAcross linear infinite;
-        }
-
-        .butterfly svg {
-            width: 100%;
-            height: 100%;
-            fill: url(#goldGrad);
-            animation: flapWings 0.35s ease-in-out infinite alternate;
-        }
-
-        @keyframes flapWings {
-            0% { transform: scaleX(1) rotate(0deg); }
-            100% { transform: scaleX(0.35) rotate(6deg); }
-        }
-
-        @keyframes flyAcross {
-            0% { transform: translate(-10vw, 90vh) rotate(25deg); opacity: 0; }
-            10% { opacity: 0.9; }
-            50% { transform: translate(50vw, 45vh) rotate(-15deg); }
-            90% { opacity: 0.9; }
-            100% { transform: translate(110vw, -10vh) rotate(30deg); opacity: 0; }
-        }
-
         /* TULISAN MENGKILAP */
         .shimmer-gold {
-            background: linear-gradient(
-                110deg,
-                #b8860b 15%,
-                #d4af37 35%,
-                #fff8dc 50%,
-                #d4af37 65%,
-                #996515 85%
-            );
+            background: linear-gradient(110deg, #b8860b 15%, #d4af37 35%, #fff8dc 50%, #d4af37 65%, #996515 85%);
             background-size: 250% auto;
             -webkit-background-clip: text;
             background-clip: text;
@@ -144,7 +144,7 @@
             to { background-position: 250% center; }
         }
 
-        /* CINCIN EMAS BERPUTAR DI BELAKANG NAMA */
+        /* CINCIN EMAS BERPUTAR DI COVER */
         .spinning-glow-circle-bg {
             position: absolute;
             width: 270px;
@@ -172,7 +172,7 @@
             100% { transform: rotate(360deg) scale(1); }
         }
 
-        /* LAYOUT RESPONSIF OTOMATIS HP & PC */
+        /* LAYOUT UTAMA */
         .main-wrapper {
             width: 100%;
             max-width: 1100px;
@@ -214,9 +214,8 @@
             background: rgba(30, 3, 9, 0.55);
             backdrop-filter: blur(6px);
             text-align: center;
-            box-shadow: 0 0 45px rgba(212, 175, 55, 0.3), inset 0 0 25px rgba(212, 175, 55, 0.15);
+            box-shadow: 0 0 45px rgba(212, 175, 55, 0.3);
             position: relative;
-            overflow: hidden;
             z-index: 3;
         }
 
@@ -276,7 +275,9 @@
             box-shadow: 0 8px 30px rgba(255, 230, 128, 0.8);
         }
 
-        /* SECTION HALAMAN */
+        /* =========================================
+           NUANSA TIAP PAGE BERBEDA & ELEMEN BERGERAK
+           ========================================= */
         .page-section {
             padding: clamp(55px, 8vw, 90px) clamp(20px, 5vw, 60px);
             text-align: center;
@@ -293,12 +294,49 @@
             transform: translateY(0) scale(1);
         }
 
-        .section-alt {
-            background: linear-gradient(180deg, #f7efe4 0%, #fcf8f2 100%);
+        /* Nuansa Page 2: Dark Burgundy & Gold Waves */
+        .theme-page-2 {
+            background: radial-gradient(circle at top center, #581121 0%, #24040b 100%);
+            color: var(--cream);
+            padding-bottom: 140px;
         }
 
-        .section-dark-sea {
-            background: radial-gradient(circle at top center, #581121 0%, #24040b 100%);
+        /* Nuansa Page 3 & 4: Velvet Royal Cream & Emerald touch */
+        .theme-page-3-4 {
+            background: linear-gradient(135deg, #fbf7f0 0%, #f4eae1 100%);
+        }
+
+        /* Nuansa Page 5: Deep Midnight Navy & Gold */
+        .theme-page-5 {
+            background: radial-gradient(circle at center, #111c2e 0%, #070c14 100%);
+            color: var(--cream);
+        }
+
+        /* Nuansa Page 6: Warm Rose Gold & Cream */
+        .theme-page-6 {
+            background: linear-gradient(180deg, #faebd7 0%, #f5e6d3 100%);
+        }
+
+        /* Nuansa Page 7: Elegant Vintage Mocha */
+        .theme-page-7 {
+            background: linear-gradient(135deg, #382923 0%, #1f1613 100%);
+            color: var(--cream);
+        }
+
+        /* Nuansa Page 8: Pure Ivory Gold */
+        .theme-page-8 {
+            background: #ffffff;
+        }
+
+        /* Nuansa Page 9: Imperial Royal Purple Burgundy */
+        .theme-page-9 {
+            background: linear-gradient(180deg, #3d0815 0%, #20020a 100%);
+            color: var(--cream);
+        }
+
+        /* Nuansa Page 10: Deep Cosmic Gold Sea */
+        .theme-page-10 {
+            background: radial-gradient(circle at bottom, #4a0f1d 0%, #170207 100%);
             color: var(--cream);
             padding-bottom: 140px;
         }
@@ -345,6 +383,16 @@
             transition: transform 0.4s ease, box-shadow 0.4s ease;
             position: relative;
             overflow: hidden;
+            animation: floatCard 5s ease-in-out infinite;
+        }
+
+        .card-luxury:nth-child(even) {
+            animation-delay: 2.5s;
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
         }
 
         .card-luxury::before {
@@ -352,11 +400,6 @@
             position: absolute;
             top: 0; left: 0; right: 0; height: 4px;
             background: linear-gradient(90deg, var(--burgundy), var(--gold), var(--burgundy));
-        }
-
-        .card-luxury:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 18px 45px rgba(59, 9, 20, 0.14);
         }
 
         .circle-photo {
@@ -373,7 +416,7 @@
         }
 
         .circle-photo:hover {
-            transform: scale(1.06);
+            transform: scale(1.06) rotate(3deg);
         }
 
         .profile-name {
@@ -384,9 +427,7 @@
             margin-bottom: 8px;
         }
 
-        /* =========================================
-           COUNTDOWN TIMER INTERAKTIF (GESER / SWIPE PUTAR)
-           ========================================= */
+        /* COUNTDOWN TIMER INTERAKTIF */
         .countdown-container-wrapper {
             position: relative;
             max-width: 580px;
@@ -411,18 +452,22 @@
 
         .countdown-box {
             flex: 1 0 calc(25% - 9px);
-            background: linear-gradient(145deg, var(--burgundy), var(--burgundy-dark));
+            background: linear-gradient(145deg, #1f355c, #0a1322);
             color: var(--gold-bright);
             padding: 18px 8px;
             border-radius: 12px;
             border: 1px solid var(--gold);
-            box-shadow: 0 6px 20px rgba(42, 5, 13, 0.25);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            animation: pulseBox 3s ease-in-out infinite;
         }
 
-        .countdown-box:hover {
-            transform: translateY(-4px) scale(1.03);
-            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+        .countdown-box:nth-child(even) {
+            animation-delay: 1.5s;
+        }
+
+        @keyframes pulseBox {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
         }
 
         .countdown-number {
@@ -443,11 +488,11 @@
             font-size: 0.75rem;
             color: var(--gold);
             margin-top: 8px;
-            opacity: 0.8;
+            opacity: 0.85;
             font-style: italic;
         }
 
-        /* Love Story Timeline */
+        /* Timeline */
         .timeline {
             max-width: 700px;
             margin: 0 auto;
@@ -461,17 +506,19 @@
             position: absolute;
             left: 6px; top: 5px; bottom: 5px;
             width: 2px;
-            background: linear-gradient(180deg, var(--gold), var(--burgundy));
+            background: linear-gradient(180deg, var(--gold), #ffffff);
         }
 
         .timeline-item {
             position: relative;
             margin-bottom: 28px;
             padding: 20px;
-            background: var(--white);
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(5px);
             border-radius: 12px;
-            border: 1px solid rgba(212, 175, 55, 0.35);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--cream);
+            animation: slideInLeft 0.8s ease;
         }
 
         .timeline-item::before {
@@ -480,12 +527,12 @@
             left: -25px; top: 24px;
             width: 14px; height: 14px;
             border-radius: 50%;
-            background: var(--burgundy);
-            border: 3px solid var(--gold);
-            box-shadow: 0 0 10px var(--gold);
+            background: var(--gold);
+            border: 3px solid #382923;
+            box-shadow: 0 0 12px var(--gold);
         }
 
-        /* Galeri Foto Responsif */
+        /* Galeri Foto */
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -503,9 +550,14 @@
         .gallery-item {
             border-radius: 12px;
             overflow: hidden;
-            border: 2px solid rgba(212, 175, 55, 0.5);
+            border: 2px solid rgba(212, 175, 55, 0.6);
             height: 210px;
-            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05) rotate(1deg);
         }
 
         .gallery-item img {
@@ -534,17 +586,18 @@
         input:focus, select:focus, textarea:focus {
             outline: none;
             border-color: var(--gold);
-            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
         }
 
         .comment-box {
-            background: #fffdf9;
+            background: rgba(255, 253, 249, 0.1);
             border-left: 3px solid var(--gold);
             padding: 12px 15px;
             border-radius: 6px;
             margin-bottom: 10px;
             text-align: left;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            color: var(--cream);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         }
 
         /* Tombol Musik Mengambang */
@@ -576,7 +629,7 @@
         }
 
         footer {
-            background: #180207;
+            background: #120105;
             color: var(--gold-bright);
             padding: 35px 20px;
             text-align: center;
@@ -598,22 +651,22 @@
         </defs>
     </svg>
 
-    <!-- CAHAYA LIGHTING KEEMASAN -->
+    <!-- CAHAYA LIGHTING -->
     <div class="ambient-lighting">
         <div class="light-orb orb-1"></div>
         <div class="light-orb orb-2"></div>
         <div class="light-orb orb-3"></div>
     </div>
 
-    <!-- KUPU-KUPU EMAS TERBANG -->
-    <div class="butterfly-container" id="butterfly-field"></div>
+    <!-- KUPU-KUPU MAGIS BEREKOR PARTIKEL (BIRD/BUTTERFLY EFFECT REF) -->
+    <div class="magic-butterfly-field" id="magic-butterfly-field"></div>
 
     <!-- AUDIO LATAR BELAKANG -->
     <audio id="bg-music" loop>
         <source src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3" type="audio/mpeg">
     </audio>
 
-    <!-- TOMBOL MUSIK MENGAMBANG -->
+    <!-- TOMBOL MUSIK -->
     <div id="music-control" onclick="toggleMusic()" title="Putar / Hentikan Musik">
         <i class="fa-solid fa-compact-disc fa-lg"></i>
     </div>
@@ -632,7 +685,6 @@
 
         <div class="cover-card">
             <p class="cinzel-sub">The Wedding Of</p>
-
             <h1 class="script-title shimmer-gold">[Nama Pria] &amp; [Nama Wanita]</h1>
             <p style="font-size: 0.95rem; letter-spacing: 2px; color: var(--gold-bright); position: relative; z-index: 4;">[Hari, Tanggal Bulan Tahun]</p>
 
@@ -647,11 +699,11 @@
         </div>
     </div>
 
-    <!-- KONTEN UTAMA -->
+    <!-- KONTEN UTAMA DENGAN NUANSA TIAP PAGE BERBEDA -->
     <div class="main-wrapper">
 
-        <!-- PAGE 2: SALAM & KUTIPAN -->
-        <section class="page-section section-dark-sea">
+        <!-- PAGE 2: SALAM & KUTIPAN (Nuansa Dark Burgundy & Gold Waves) -->
+        <section class="page-section theme-page-2">
             <div class="section-content-z">
                 <p class="cinzel-sub" style="color: var(--gold-bright); font-weight: 700;">QS. Ar-Rum : 21</p>
                 <div class="divider-ornament">✦ ❦ ✦</div>
@@ -666,8 +718,8 @@
             <canvas class="gold-sea-canvas" id="sea-canvas-1"></canvas>
         </section>
 
-        <!-- PAGE 3 & 4: MEMPELAI PRIA & WANITA -->
-        <section class="page-section section-alt">
+        <!-- PAGE 3 & 4: MEMPELAI PRIA & WANITA (Nuansa Velvet Royal Cream) -->
+        <section class="page-section theme-page-3-4">
             <h2 class="section-heading shimmer-gold">Kedua Mempelai</h2>
             <div class="divider-ornament">✦ ❦ ✦</div>
 
@@ -688,26 +740,26 @@
             </div>
         </section>
 
-        <!-- PAGE 5: DETAIL ACARA & COUNTDOWN INTERAKTIF -->
-        <section class="page-section">
+        <!-- PAGE 5: DETAIL ACARA & COUNTDOWN (Nuansa Deep Midnight Navy) -->
+        <section class="page-section theme-page-5">
             <h2 class="section-heading shimmer-gold">Rangkaian Acara</h2>
             <div class="divider-ornament">✦ ❦ ✦</div>
 
             <div class="grid-2-col">
-                <div class="card-luxury">
-                    <h3 style="color: var(--burgundy); font-family: 'Cinzel', serif; font-size: 1.25rem; margin-bottom: 10px;">Akad Nikah</h3>
+                <div class="card-luxury" style="background: rgba(255,255,255,0.05); color: var(--cream); border-color: var(--gold);">
+                    <h3 style="color: var(--gold-bright); font-family: 'Cinzel', serif; font-size: 1.25rem; margin-bottom: 10px;">Akad Nikah</h3>
                     <p style="font-weight: 600; font-size: 1rem;">[Hari, Tanggal Bulan Tahun]</p>
-                    <p style="font-size: 0.92rem; margin-top: 6px; color: var(--burgundy-light);">Pukul 08.00 WIB s.d. Selesai</p>
+                    <p style="font-size: 0.92rem; margin-top: 6px; color: #ffd700;">Pukul 08.00 WIB s.d. Selesai</p>
                 </div>
 
-                <div class="card-luxury">
-                    <h3 style="color: var(--burgundy); font-family: 'Cinzel', serif; font-size: 1.25rem; margin-bottom: 10px;">Resepsi Pernikahan</h3>
+                <div class="card-luxury" style="background: rgba(255,255,255,0.05); color: var(--cream); border-color: var(--gold);">
+                    <h3 style="color: var(--gold-bright); font-family: 'Cinzel', serif; font-size: 1.25rem; margin-bottom: 10px;">Resepsi Pernikahan</h3>
                     <p style="font-weight: 600; font-size: 1rem;">[Hari, Tanggal Bulan Tahun]</p>
-                    <p style="font-size: 0.92rem; margin-top: 6px; color: var(--burgundy-light);">Pukul 11.00 - 14.00 WIB</p>
+                    <p style="font-size: 0.92rem; margin-top: 6px; color: #ffd700;">Pukul 11.00 - 14.00 WIB</p>
                 </div>
             </div>
 
-            <!-- HITUNG MUNDUR DENGAN FITUR GESER (SWIPE) & ROTASI BERURUTAN -->
+            <!-- COUNTDOWN INTERAKTIF (Bisa digeser & berputar) -->
             <div class="countdown-container-wrapper" id="countdown-wrapper">
                 <div class="countdown-grid" id="countdown-grid-track">
                     <div class="countdown-box" data-index="0">
@@ -731,8 +783,8 @@
             </div>
         </section>
 
-        <!-- PAGE 6: PETA & PANDUAN LOKASI -->
-        <section class="page-section section-alt">
+        <!-- PAGE 6: PETA & PANDUAN LOKASI (Nuansa Warm Rose Gold) -->
+        <section class="page-section theme-page-6">
             <h2 class="section-heading shimmer-gold">Lokasi &amp; Panduan</h2>
             <div class="divider-ornament">✦ ❦ ✦</div>
             <div class="card-luxury" style="max-width: 720px; margin: 0 auto;">
@@ -743,7 +795,7 @@
                     <i class="fa-solid fa-map-location-dot"></i> Buka Google Maps
                 </a>
 
-                <div style="text-align: left; font-size: 0.88rem; background: rgba(212,175,55,0.1); padding: 15px 18px; border-radius: 10px; border: 1px dashed var(--gold);">
+                <div style="text-align: left; font-size: 0.88rem; background: rgba(212,175,55,0.12); padding: 15px 18px; border-radius: 10px; border: 1px dashed var(--gold);">
                     <p style="color: var(--burgundy); font-weight: 700;">Panduan &amp; Informasi Tamu:</p>
                     <p style="margin-top: 6px;">• <strong>Dresscode:</strong> Nuansa Burgundy / Cream / Putih.</p>
                     <p style="margin-top: 4px;">• Tersedia area parkir luas di halaman utama lokasi acara.</p>
@@ -751,28 +803,28 @@
             </div>
         </section>
 
-        <!-- PAGE 7: KISAH CINTA -->
-        <section class="page-section">
+        <!-- PAGE 7: KISAH CINTA (Nuansa Vintage Mocha) -->
+        <section class="page-section theme-page-7">
             <h2 class="section-heading shimmer-gold">Kisah Cinta Kami</h2>
             <div class="divider-ornament">✦ ❦ ✦</div>
             <div class="timeline">
                 <div class="timeline-item">
-                    <p style="font-size: 0.85rem; color: var(--burgundy); font-weight: 700;">[Tahun / Bulan Awal Kenal]</p>
+                    <p style="font-size: 0.85rem; color: var(--gold-bright); font-weight: 700;">[Tahun / Bulan Awal Kenal]</p>
                     <p style="font-size: 0.9rem; margin-top: 5px; line-height: 1.6;">Pertama kali bertemu di [Lokasi Pertemuan], berawal dari perkenalan sederhana hingga tumbuh rasa saling menghargai.</p>
                 </div>
                 <div class="timeline-item">
-                    <p style="font-size: 0.85rem; color: var(--burgundy); font-weight: 700;">[Tahun Lamaran / Khitbah]</p>
+                    <p style="font-size: 0.85rem; color: var(--gold-bright); font-weight: 700;">[Tahun Lamaran / Khitbah]</p>
                     <p style="font-size: 0.9rem; margin-top: 5px; line-height: 1.6;">Dengan niat tulus dan restu kedua orang tua, kami melangkah ke jenjang khitbah sebagai tanda keseriusan.</p>
                 </div>
                 <div class="timeline-item">
-                    <p style="font-size: 0.85rem; color: var(--burgundy); font-weight: 700;">[Hari Pernikahan]</p>
+                    <p style="font-size: 0.85rem; color: var(--gold-bright); font-weight: 700;">[Hari Pernikahan]</p>
                     <p style="font-size: 0.9rem; margin-top: 5px; line-height: 1.6;">Insya Allah hari ini kami mengikat janji suci pernikahan untuk membangun keluarga sakinah, mawaddah, warahmah.</p>
                 </div>
             </div>
         </section>
 
-        <!-- PAGE 8: GALERI FOTO -->
-        <section class="page-section section-alt">
+        <!-- PAGE 8: GALERI FOTO (Nuansa Pure Ivory Gold) -->
+        <section class="page-section theme-page-8">
             <h2 class="section-heading shimmer-gold">Galeri Momen</h2>
             <div class="divider-ornament">✦ ❦ ✦</div>
             <div class="gallery-grid">
@@ -783,8 +835,8 @@
             </div>
         </section>
 
-        <!-- PAGE 9: RSVP & AMPLOP DIGITAL -->
-        <section class="page-section">
+        <!-- PAGE 9: RSVP & AMPLOP DIGITAL (Nuansa Imperial Royal Burgundy) -->
+        <section class="page-section theme-page-9">
             <h2 class="section-heading shimmer-gold">RSVP &amp; Tanda Kasih</h2>
             <div class="divider-ornament">✦ ❦ ✦</div>
 
@@ -814,20 +866,20 @@
             </div>
         </section>
 
-        <!-- PAGE 10: UCAPAN & PENUTUP -->
-        <section class="page-section section-dark-sea">
+        <!-- PAGE 10: UCAPAN & PENUTUP (Nuansa Cosmic Gold Sea) -->
+        <section class="page-section theme-page-10">
             <div class="section-content-z">
                 <h2 class="section-heading shimmer-gold">Ucapan &amp; Doa Restu</h2>
                 <div class="divider-ornament">✦ ❦ ✦</div>
 
-                <div class="card-luxury" style="max-width: 680px; margin: 0 auto; text-align: left;">
-                    <input type="text" id="wish-name" placeholder="Nama Anda">
-                    <textarea id="wish-text" rows="3" placeholder="Tuliskan ucapan selamat &amp; doa restu untuk kedua mempelai..."></textarea>
+                <div class="card-luxury" style="max-width: 680px; margin: 0 auto; text-align: left; background: rgba(255,255,255,0.06); color: var(--cream); border-color: var(--gold);">
+                    <input type="text" id="wish-name" placeholder="Nama Anda" style="background:#fff; color:#333;">
+                    <textarea id="wish-text" rows="3" placeholder="Tuliskan ucapan selamat &amp; doa restu untuk kedua mempelai..." style="background:#fff; color:#333;"></textarea>
                     <button class="btn-gold" style="width: 100%;" onclick="postWish()">Kirim Ucapan</button>
 
                     <div id="wishes-container" style="margin-top: 22px; max-height: 220px; overflow-y: auto;">
                         <div class="comment-box">
-                            <p style="font-size: 0.85rem; font-weight: 700; color: var(--burgundy);">Ahmad Fauzi</p>
+                            <p style="font-size: 0.85rem; font-weight: 700; color: var(--gold-bright);">Ahmad Fauzi</p>
                             <p style="font-size: 0.85rem; margin-top: 4px;">Barakallahu lakuma wa baraka 'alaikuma. Semoga menjadi keluarga sakinah mawaddah warahmah!</p>
                         </div>
                     </div>
@@ -848,9 +900,45 @@
 
     </div>
 
-    <!-- JAVASCRIPT ANIMASI & INTERAKTIF -->
+    <!-- JAVASCRIPT ANIMASI MAGIS & INTERAKTIF -->
     <script>
-        /* 1. ANIMASI PUSARAN GLITTER DI COVER */
+        /* ==============================================================
+           1. ANIMASI KUPU-KUPU MAGIS BEREKOR PARTIKEL (BIRD/BUTTERFLY EFFECT)
+           ============================================================== */
+        const magicField = document.getElementById('magic-butterfly-field');
+        const butterflySVG = `
+            <svg viewBox="0 0 64 64">
+                <path d="M32 30 C22 10, 4 12, 8 30 C10 40, 24 38, 32 34 C40 38, 54 40, 56 30 C60 12, 42 10, 32 30 Z" fill="url(#bGrad)"/>
+                <path d="M32 34 C22 38, 12 50, 20 56 C26 60, 30 46, 32 38 C34 46, 38 60, 44 56 C52 50, 42 38, 32 34 Z" fill="url(#bGrad2)"/>
+            </svg>`;
+
+        // Tambahkan definisi gradient SVG untuk kupu-kupu magis biru & ungu neon
+        const svgDefs = document.querySelector('svg defs');
+        svgDefs.innerHTML += `
+            <linearGradient id="bGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00f2fe" />
+                <stop offset="100%" stop-color="#4facfe" />
+            </linearGradient>
+            <linearGradient id="bGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff758c" />
+                <stop offset="100%" stop-color="#ff7eb3" />
+            </linearGradient>
+        `;
+
+        for (let i = 0; i < 9; i++) {
+            const mButterfly = document.createElement('div');
+            mButterfly.className = 'magical-butterfly';
+            mButterfly.innerHTML = butterflySVG;
+            mButterfly.style.top = (Math.random() * 85 + 5) + 'vh';
+            mButterfly.style.animationDuration = (Math.random() * 12 + 10) + 's';
+            mButterfly.style.animationDelay = (Math.random() * 8) + 's';
+            const scale = Math.random() * 0.6 + 0.7;
+            mButterfly.style.width = (34 * scale) + 'px';
+            mButterfly.style.height = (34 * scale) + 'px';
+            magicField.appendChild(mButterfly);
+        }
+
+        /* 2. ANIMASI PUSARAN GLITTER DI COVER */
         const glitterCanvas = document.getElementById('cover-glitter-canvas');
         const gCtx = glitterCanvas.getContext('2d');
         let gParticles = [];
@@ -930,7 +1018,7 @@
         }
         animateGlitter();
 
-        /* 2. ANIMASI GELOMBANG PARTIKEL DEBU EMAS (GOLD SEA) */
+        /* 3. ANIMASI GELOMBANG PARTIKEL DEBU EMAS (GOLD SEA) */
         function initGoldSea(canvasId) {
             const canvas = document.getElementById(canvasId);
             if (!canvas) return;
@@ -979,28 +1067,7 @@
         initGoldSea('sea-canvas-1');
         initGoldSea('sea-canvas-2');
 
-        /* 3. GENERATE KUPU-KUPU EMAS TERBANG */
-        const butterflyField = document.getElementById('butterfly-field');
-        const butterflySVG = `
-            <svg viewBox="0 0 64 64">
-                <path d="M32 30 C22 10, 4 12, 8 30 C10 40, 24 38, 32 34 C40 38, 54 40, 56 30 C60 12, 42 10, 32 30 Z"/>
-                <path d="M32 34 C22 38, 12 50, 20 56 C26 60, 30 46, 32 38 C34 46, 38 60, 44 56 C52 50, 42 38, 32 34 Z"/>
-            </svg>`;
-
-        for (let i = 0; i < 7; i++) {
-            const b = document.createElement('div');
-            b.className = 'butterfly';
-            b.innerHTML = butterflySVG;
-            b.style.top = (Math.random() * 80 + 10) + 'vh';
-            b.style.animationDuration = (Math.random() * 10 + 14) + 's';
-            b.style.animationDelay = (Math.random() * 10) + 's';
-            const scale = Math.random() * 0.5 + 0.7;
-            b.style.width = (26 * scale) + 'px';
-            b.style.height = (26 * scale) + 'px';
-            butterflyField.appendChild(b);
-        }
-
-        /* 4. COUNTDOWN TIMER INTERAKTIF (GESER / ROTASI BERURUTAN & KEMBALI SEMULA) */
+        /* 4. COUNTDOWN TIMER INTERAKTIF (GESER / ROTASI BERURUTAN) */
         const gridTrack = document.getElementById('countdown-grid-track');
         let startX = 0;
         let currentTranslate = 0;
@@ -1026,16 +1093,13 @@
             gridTrack.style.transition = 'transform 0.4s cubic-bezier(0.25, 1, 0.5, 1)';
 
             if (currentTranslate < -60) {
-                // Geser ke kiri: pindahkan elemen pertama ke posisi paling belakang (berputar berurutan)
                 const firstChild = gridTrack.firstElementChild;
                 gridTrack.appendChild(firstChild);
             } else if (currentTranslate > 60) {
-                // Geser ke kanan: pindahkan elemen terakhir ke posisi paling depan
                 const lastChild = gridTrack.lastElementChild;
                 gridTrack.insertBefore(lastChild, gridTrack.firstElementChild);
             }
 
-            // Kembalikan posisi track ke semula dengan mulus
             currentTranslate = 0;
             gridTrack.style.transform = `translateX(0px)`;
         });
@@ -1120,9 +1184,9 @@
                 const container = document.getElementById('wishes-container');
                 const newComment = document.createElement('div');
                 newComment.className = 'comment-box';
-                newComment.innerHTML = `<p style="font-size: 0.85rem; font-weight: 700; color: var(--burgundy);">${name}</p><p style="font-size: 0.85rem; margin-top: 4px;">${text}</p>`;
+                newComment.innerHTML = `<p style="font-size: 0.85rem; font-weight: 700; color: var(--gold-bright);">${name}</p><p style="font-size: 0.85rem; margin-top: 4px;">${text}</p>`;
                 container.prepend(newComment);
-                document.getElementById('wish-name').value = '';
+                document.getElementById('wish-name').value = **''**;
                 document.getElementById('wish-text').value = '';
             } else {
                 alert('Mohon isi nama dan pesan ucapan Anda.');
