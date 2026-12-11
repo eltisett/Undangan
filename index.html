@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Wedding of [Nama Pria] & [Nama Wanita]</title>
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
@@ -30,9 +28,6 @@
             position: relative;
         }
 
-        /* =========================================
-           CANVAS KUPU-KUPU 3D CGI & PARTIKEL CAHAYA
-           ========================================= */
         #cgi-butterfly-canvas {
             position: fixed;
             top: 0; left: 0;
@@ -41,7 +36,6 @@
             z-index: 1100;
         }
 
-        /* CANVAS GLITTER COVER & GOLD SEA */
         #cover-glitter-canvas {
             position: absolute;
             top: 0; left: 0;
@@ -59,7 +53,6 @@
             opacity: 0.9;
         }
 
-        /* CAHAYA LIGHTING KEEMASAN */
         .ambient-lighting {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -86,7 +79,6 @@
             100% { transform: translate(-20px, 20px) scale(0.95); opacity: 0.65; }
         }
 
-        /* TULISAN MENGKILAP */
         .shimmer-gold {
             background: linear-gradient(110deg, #b8860b 15%, #d4af37 35%, #fff8dc 50%, #d4af37 65%, #996515 85%);
             background-size: 250% auto;
@@ -101,7 +93,6 @@
             to { background-position: 250% center; }
         }
 
-        /* CINCIN EMAS BERPUTAR DI COVER */
         .spinning-glow-circle-bg {
             position: absolute;
             width: 270px;
@@ -129,7 +120,6 @@
             100% { transform: rotate(360deg) scale(1); }
         }
 
-        /* LAYOUT UTAMA RESPONSIF HP & PC */
         .main-wrapper {
             width: 100%;
             max-width: 1100px;
@@ -141,12 +131,14 @@
             border-right: 1px solid rgba(212, 175, 55, 0.35);
         }
 
-        /* PAGE 1: COVER */
         #cover {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100vh;
-            background: radial-gradient(circle at center, rgba(88, 17, 33, 0.88), rgba(20, 2, 6, 0.98)),
-                        url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80') center/cover;
+            background-color: var(--burgundy-dark);
+            background-image: radial-gradient(circle at center, rgba(88, 17, 33, 0.85), rgba(20, 2, 6, 0.96)),
+                              url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80');
+            background-position: center;
+            background-size: cover;
             color: var(--white);
             display: flex;
             justify-content: center;
@@ -232,7 +224,6 @@
             box-shadow: 0 8px 30px rgba(255, 230, 128, 0.8);
         }
 
-        /* NUANSA TIAP PAGE BERBEDA */
         .page-section {
             padding: clamp(55px, 8vw, 90px) clamp(20px, 5vw, 60px);
             text-align: center;
@@ -335,7 +326,6 @@
             margin-bottom: 8px;
         }
 
-        /* COUNTDOWN INTERAKTIF (GESER / PUTAR BERURUTAN) */
         .countdown-container-wrapper {
             position: relative;
             max-width: 580px;
@@ -388,7 +378,6 @@
             font-style: italic;
         }
 
-        /* Timeline */
         .timeline {
             max-width: 700px;
             margin: 0 auto;
@@ -427,7 +416,6 @@
             box-shadow: 0 0 12px var(--gold);
         }
 
-        /* Galeri Foto */
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -453,7 +441,6 @@
         .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
         .gallery-item img:hover { transform: scale(1.12); }
 
-        /* Form Input */
         input, select, textarea {
             width: 100%;
             padding: 13px 15px;
@@ -481,7 +468,6 @@
             color: var(--cream);
         }
 
-        /* Tombol Musik Mengambang */
         #music-control {
             position: fixed;
             bottom: 24px;
@@ -519,7 +505,6 @@
 </head>
 <body>
 
-    <!-- DEFINISI GRADASI EMAS SVG -->
     <svg width="0" height="0" style="position:absolute;">
         <defs>
             <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -530,22 +515,18 @@
         </defs>
     </svg>
 
-    <!-- CANVAS KUPU-KUPU 3D CGI BIRU & PINK BERCAHAYA -->
     <canvas id="cgi-butterfly-canvas"></canvas>
 
-    <!-- CAHAYA LIGHTING -->
     <div class="ambient-lighting">
         <div class="light-orb orb-1"></div>
         <div class="light-orb orb-2"></div>
         <div class="light-orb orb-3"></div>
     </div>
 
-    <!-- AUDIO LATAR BELAKANG -->
     <audio id="bg-music" loop>
-        <source src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3" type="audio/mpeg">
+        <source id="music-source" src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3" type="audio/mpeg">
     </audio>
 
-    <!-- TOMBOL MUSIK -->
     <div id="music-control" onclick="toggleMusic()" title="Putar / Hentikan Musik">
         <i class="fa-solid fa-compact-disc fa-lg"></i>
     </div>
@@ -564,8 +545,8 @@
 
         <div class="cover-card">
             <p class="cinzel-sub">The Wedding Of</p>
-            <h1 class="script-title shimmer-gold">[Nama Pria] &amp; [Nama Wanita]</h1>
-            <p style="font-size: 0.95rem; letter-spacing: 2px; color: var(--gold-bright); position: relative; z-index: 4;">[Hari, Tanggal Bulan Tahun]</p>
+            <h1 class="script-title shimmer-gold" id="cover-couple-names">[Nama Pria] &amp; [Nama Wanita]</h1>
+            <p id="cover-event-date" style="font-size: 0.95rem; letter-spacing: 2px; color: var(--gold-bright); position: relative; z-index: 4;">[Hari, Tanggal Bulan Tahun]</p>
 
             <div class="guest-box">
                 <p style="font-size: 0.8rem; opacity: 0.85;">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
@@ -604,17 +585,17 @@
 
             <div class="grid-2-col">
                 <div class="card-luxury">
-                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80" alt="Mempelai Pria" class="circle-photo">
-                    <h3 class="profile-name">[Nama Lengkap Pria]</h3>
-                    <p style="font-size: 0.85rem; color: var(--burgundy); font-weight: 600; margin-bottom: 8px;">Putra Pertama dari:</p>
-                    <p style="font-size: 0.92rem;">Bapak [Nama Ayah Pria]<br>&amp; Ibu [Nama Ibu Pria]</p>
+                    <img id="photo-groom" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80" alt="Mempelai Pria" class="circle-photo">
+                    <h3 class="profile-name" id="groom-full">[Nama Lengkap Pria]</h3>
+                    <p id="groom-order" style="font-size: 0.85rem; color: var(--burgundy); font-weight: 600; margin-bottom: 8px;">Putra Pertama dari:</p>
+                    <p style="font-size: 0.92rem;">Bapak <span id="groom-father">[Nama Ayah Pria]</span><br>&amp; Ibu <span id="groom-mother">[Nama Ibu Pria]</span></p>
                 </div>
 
                 <div class="card-luxury">
-                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Mempelai Wanita" class="circle-photo">
-                    <h3 class="profile-name">[Nama Lengkap Wanita]</h3>
-                    <p style="font-size: 0.85rem; color: var(--burgundy); font-weight: 600; margin-bottom: 8px;">Putri Kedua dari:</p>
-                    <p style="font-size: 0.92rem;">Bapak [Nama Ayah Wanita]<br>&amp; Ibu [Nama Ibu Wanita]</p>
+                    <img id="photo-bride" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Mempelai Wanita" class="circle-photo">
+                    <h3 class="profile-name" id="bride-full">[Nama Lengkap Wanita]</h3>
+                    <p id="bride-order" style="font-size: 0.85rem; color: var(--burgundy); font-weight: 600; margin-bottom: 8px;">Putri Kedua dari:</p>
+                    <p style="font-size: 0.92rem;">Bapak <span id="bride-father">[Nama Ayah Wanita]</span><br>&amp; Ibu <span id="bride-mother">[Nama Ibu Wanita]</span></p>
                 </div>
             </div>
         </section>
@@ -627,14 +608,14 @@
             <div class="grid-2-col">
                 <div class="card-luxury" style="background: rgba(255,255,255,0.05); color: var(--cream); border-color: var(--gold);">
                     <h3 style="color: var(--gold-bright); font-family: 'Cinzel', serif; font-size: 1.25rem; margin-bottom: 10px;">Akad Nikah</h3>
-                    <p style="font-weight: 600; font-size: 1rem;">[Hari, Tanggal Bulan Tahun]</p>
-                    <p style="font-size: 0.92rem; margin-top: 6px; color: #ffd700;">Pukul 08.00 WIB s.d. Selesai</p>
+                    <p id="akad-date" style="font-weight: 600; font-size: 1rem;">[Hari, Tanggal Bulan Tahun]</p>
+                    <p id="akad-time" style="font-size: 0.92rem; margin-top: 6px; color: #ffd700;">Pukul 08.00 WIB s.d. Selesai</p>
                 </div>
 
                 <div class="card-luxury" style="background: rgba(255,255,255,0.05); color: var(--cream); border-color: var(--gold);">
                     <h3 style="color: var(--gold-bright); font-family: 'Cinzel', serif; font-size: 1.25rem; margin-bottom: 10px;">Resepsi Pernikahan</h3>
-                    <p style="font-weight: 600; font-size: 1rem;">[Hari, Tanggal Bulan Tahun]</p>
-                    <p style="font-size: 0.92rem; margin-top: 6px; color: #ffd700;">Pukul 11.00 - 14.00 WIB</p>
+                    <p id="resepsi-date" style="font-weight: 600; font-size: 1rem;">[Hari, Tanggal Bulan Tahun]</p>
+                    <p id="resepsi-time" style="font-size: 0.92rem; margin-top: 6px; color: #ffd700;">Pukul 11.00 - 14.00 WIB</p>
                 </div>
             </div>
 
@@ -654,17 +635,17 @@
             <h2 class="section-heading shimmer-gold">Lokasi &amp; Panduan</h2>
             <div class="divider-ornament">✦ ❦ ✦</div>
             <div class="card-luxury" style="max-width: 720px; margin: 0 auto;">
-                <h3 style="color: var(--burgundy); font-family: 'Cinzel', serif; font-size: 1.25rem; margin-bottom: 8px;">[Nama Gedung / Masjid]</h3>
-                <p style="font-size: 0.95rem; margin-bottom: 20px;">[Alamat Lengkap Lokasi Acara, Kota]</p>
+                <h3 id="venue-name" style="color: var(--burgundy); font-family: 'Cinzel', serif; font-size: 1.25rem; margin-bottom: 8px;">[Nama Gedung / Masjid]</h3>
+                <p id="venue-address" style="font-size: 0.95rem; margin-bottom: 20px;">[Alamat Lengkap Lokasi Acara, Kota]</p>
 
-                <a href="https://maps.google.com" target="_blank" class="btn-gold" style="margin-bottom: 22px;">
+                <a id="venue-maps" href="https://maps.google.com" target="_blank" class="btn-gold" style="margin-bottom: 22px;">
                     <i class="fa-solid fa-map-location-dot"></i> Buka Google Maps
                 </a>
 
                 <div style="text-align: left; font-size: 0.88rem; background: rgba(212,175,55,0.12); padding: 15px 18px; border-radius: 10px; border: 1px dashed var(--gold);">
                     <p style="color: var(--burgundy); font-weight: 700;">Panduan &amp; Informasi Tamu:</p>
-                    <p style="margin-top: 6px;">• <strong>Dresscode:</strong> Nuansa Burgundy / Cream / Putih.</p>
-                    <p style="margin-top: 4px;">• Tersedia area parkir luas di halaman utama lokasi acara.</p>
+                    <p style="margin-top: 6px;">• <strong>Dresscode:</strong> <span id="venue-dresscode">Nuansa Burgundy / Cream / Putih.</span></p>
+                    <p style="margin-top: 4px;">• <span id="venue-parking">Tersedia area parkir luas di halaman utama lokasi acara.</span></p>
                 </div>
             </div>
         </section>
@@ -675,16 +656,16 @@
             <div class="divider-ornament">✦ ❦ ✦</div>
             <div class="timeline">
                 <div class="timeline-item">
-                    <p style="font-size: 0.85rem; color: var(--gold-bright); font-weight: 700;">[Tahun / Bulan Awal Kenal]</p>
-                    <p style="font-size: 0.9rem; margin-top: 5px; line-height: 1.6;">Pertama kali bertemu di [Lokasi Pertemuan], berawal dari perkenalan sederhana hingga tumbuh rasa saling menghargai.</p>
+                    <p id="story-1-title" style="font-size: 0.85rem; color: var(--gold-bright); font-weight: 700;">[Tahun / Bulan Awal Kenal]</p>
+                    <p id="story-1-text" style="font-size: 0.9rem; margin-top: 5px; line-height: 1.6;">Pertama kali bertemu di [Lokasi Pertemuan], berawal dari perkenalan sederhana hingga tumbuh rasa saling menghargai.</p>
                 </div>
                 <div class="timeline-item">
-                    <p style="font-size: 0.85rem; color: var(--gold-bright); font-weight: 700;">[Tahun Lamaran / Khitbah]</p>
-                    <p style="font-size: 0.9rem; margin-top: 5px; line-height: 1.6;">Dengan niat tulus dan restu kedua orang tua, kami melangkah ke jenjang khitbah sebagai tanda keseriusan.</p>
+                    <p id="story-2-title" style="font-size: 0.85rem; color: var(--gold-bright); font-weight: 700;">[Tahun Lamaran / Khitbah]</p>
+                    <p id="story-2-text" style="font-size: 0.9rem; margin-top: 5px; line-height: 1.6;">Dengan niat tulus dan restu kedua orang tua, kami melangkah ke jenjang khitbah sebagai tanda keseriusan.</p>
                 </div>
                 <div class="timeline-item">
-                    <p style="font-size: 0.85rem; color: var(--gold-bright); font-weight: 700;">[Hari Pernikahan]</p>
-                    <p style="font-size: 0.9rem; margin-top: 5px; line-height: 1.6;">Insya Allah hari ini kami mengikat janji suci pernikahan untuk membangun keluarga sakinah, mawaddah, warahmah.</p>
+                    <p id="story-3-title" style="font-size: 0.85rem; color: var(--gold-bright); font-weight: 700;">[Hari Pernikahan]</p>
+                    <p id="story-3-text" style="font-size: 0.9rem; margin-top: 5px; line-height: 1.6;">Insya Allah hari ini kami mengikat janji suci pernikahan untuk membangun keluarga sakinah, mawaddah, warahmah.</p>
                 </div>
             </div>
         </section>
@@ -694,10 +675,10 @@
             <h2 class="section-heading shimmer-gold">Galeri Momen</h2>
             <div class="divider-ornament">✦ ❦ ✦</div>
             <div class="gallery-grid">
-                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=500&q=80" alt="Galeri 1"></div>
-                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=500&q=80" alt="Galeri 2"></div>
-                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=500&q=80" alt="Galeri 3"></div>
-                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=500&q=80" alt="Galeri 4"></div>
+                <div class="gallery-item"><img id="photo-gallery-1" src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=500&q=80" alt="Galeri 1"></div>
+                <div class="gallery-item"><img id="photo-gallery-2" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=500&q=80" alt="Galeri 2"></div>
+                <div class="gallery-item"><img id="photo-gallery-3" src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=500&q=80" alt="Galeri 3"></div>
+                <div class="gallery-item"><img id="photo-gallery-4" src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=500&q=80" alt="Galeri 4"></div>
             </div>
         </section>
 
@@ -722,8 +703,8 @@
                     <p style="font-size: 0.86rem; margin-bottom: 15px; line-height: 1.5;">Doa restu Anda adalah karunia terindah bagi kami. Namun jika memberi adalah ungkapan tanda kasih, dapat melalui rekening berikut:</p>
 
                     <div style="background: rgba(212,175,55,0.12); border: 1px solid var(--gold); padding: 14px; border-radius: 10px;">
-                        <p style="font-size: 0.9rem; font-weight: 700; color: var(--burgundy);">BCA - <span id="rek-num">[Nomor Rekening]</span></p>
-                        <p style="font-size: 0.85rem; margin: 4px 0 10px 0;">a.n. [Nama Pemilik Rekening]</p>
+                        <p style="font-size: 0.9rem; font-weight: 700; color: var(--burgundy);"><span id="bank-name">BCA</span> - <span id="rek-num">[Nomor Rekening]</span></p>
+                        <p style="font-size: 0.85rem; margin: 4px 0 10px 0;">a.n. <span id="rek-holder">[Nama Pemilik Rekening]</span></p>
                         <button class="btn-gold" style="padding: 8px 18px; font-size: 0.78rem;" onclick="copyRek()">
                             <i class="fa-regular fa-copy"></i> Salin No. Rekening
                         </button>
@@ -755,7 +736,7 @@
                     Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.
                 </p>
                 <p style="font-family: 'Cinzel', serif; font-weight: 700; color: var(--gold-bright); margin-top: 15px;">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
-                <p class="script-title shimmer-gold" style="font-size: 2.8rem; margin-top: 15px;">[Nama Pria] &amp; [Nama Wanita]</p>
+                <p class="script-title shimmer-gold" id="footer-couple-names" style="font-size: 2.8rem; margin-top: 15px;">[Nama Pria] &amp; [Nama Wanita]</p>
             </div>
             <canvas class="gold-sea-canvas" id="sea-canvas-2"></canvas>
         </section>
@@ -766,9 +747,98 @@
     </div>
 
     <script>
+        let targetDate = new Date("2026-12-31T08:00:00").getTime();
+
         /* ==============================================================
-           1. ENGINE KUPU-KUPU 3D CGI (PROYEKSI PERSPEKTIF SAYAP KIRI & KANAN
-              + JEJAK PITA KABUT CAHAYA HALUS + STARDUST GLITTER)
+           0. MUAT DATA & FOTO OTOMATIS DARI data.json
+           ============================================================== */
+        async function loadWeddingData() {
+            try {
+                const res = await fetch('data.json?v=' + Date.now());
+                if (!res.ok) return;
+                const data = await res.json();
+
+                if (data.couple) {
+                    const pairText = `${data.couple.groomShort} & ${data.couple.brideShort}`;
+                    document.title = `The Wedding of ${pairText}`;
+                    document.getElementById('cover-couple-names').textContent = pairText;
+                    document.getElementById('footer-couple-names').textContent = pairText;
+                    document.getElementById('cover-event-date').textContent = data.couple.eventDateText;
+
+                    document.getElementById('groom-full').textContent = data.couple.groomFull;
+                    document.getElementById('groom-order').textContent = data.couple.groomChildOrder;
+                    document.getElementById('groom-father').textContent = data.couple.groomFather;
+                    document.getElementById('groom-mother').textContent = data.couple.groomMother;
+
+                    document.getElementById('bride-full').textContent = data.couple.brideFull;
+                    document.getElementById('bride-order').textContent = data.couple.brideChildOrder;
+                    document.getElementById('bride-father').textContent = data.couple.brideFather;
+                    document.getElementById('bride-mother').textContent = data.couple.brideMother;
+                }
+
+                if (data.events) {
+                    document.getElementById('akad-date').textContent = data.events.akadDate;
+                    document.getElementById('akad-time').textContent = data.events.akadTime;
+                    document.getElementById('resepsi-date').textContent = data.events.resepsiDate;
+                    document.getElementById('resepsi-time').textContent = data.events.resepsiTime;
+                    if (data.events.countdownISO) {
+                        const parsed = new Date(data.events.countdownISO).getTime();
+                        if (!isNaN(parsed)) targetDate = parsed;
+                    }
+                }
+
+                if (data.location) {
+                    document.getElementById('venue-name').textContent = data.location.venueName;
+                    document.getElementById('venue-address').textContent = data.location.address;
+                    document.getElementById('venue-maps').href = data.location.mapsUrl;
+                    document.getElementById('venue-dresscode').textContent = data.location.dresscode;
+                    document.getElementById('venue-parking').textContent = data.location.parkingNote;
+                }
+
+                if (data.story) {
+                    document.getElementById('story-1-title').textContent = data.story.story1Title;
+                    document.getElementById('story-1-text').textContent = data.story.story1Text;
+                    document.getElementById('story-2-title').textContent = data.story.story2Title;
+                    document.getElementById('story-2-text').textContent = data.story.story2Text;
+                    document.getElementById('story-3-title').textContent = data.story.story3Title;
+                    document.getElementById('story-3-text').textContent = data.story.story3Text;
+                }
+
+                if (data.gift) {
+                    document.getElementById('bank-name').textContent = data.gift.bankName;
+                    document.getElementById('rek-num').textContent = data.gift.accountNumber;
+                    document.getElementById('rek-holder').textContent = data.gift.accountHolder;
+                }
+
+                if (data.musicUrl) {
+                    const audioEl = document.getElementById('bg-music');
+                    const srcEl = document.getElementById('music-source');
+                    if (srcEl.src !== data.musicUrl) {
+                        srcEl.src = data.musicUrl;
+                        audioEl.load();
+                    }
+                }
+
+                if (data.photos) {
+                    if (data.photos.cover) {
+                        document.getElementById('cover').style.backgroundImage =
+                            `radial-gradient(circle at center, rgba(88, 17, 33, 0.85), rgba(20, 2, 6, 0.96)), url('${data.photos.cover}')`;
+                    }
+                    if (data.photos.groom) document.getElementById('photo-groom').src = data.photos.groom;
+                    if (data.photos.bride) document.getElementById('photo-bride').src = data.photos.bride;
+                    if (data.photos.gallery1) document.getElementById('photo-gallery-1').src = data.photos.gallery1;
+                    if (data.photos.gallery2) document.getElementById('photo-gallery-2').src = data.photos.gallery2;
+                    if (data.photos.gallery3) document.getElementById('photo-gallery-3').src = data.photos.gallery3;
+                    if (data.photos.gallery4) document.getElementById('photo-gallery-4').src = data.photos.gallery4;
+                }
+            } catch (err) {
+                console.log('Menggunakan data default bawaan.');
+            }
+        }
+        loadWeddingData();
+
+        /* ==============================================================
+           1. ENGINE KUPU-KUPU 3D CGI BIRU & PINK BERCAHAYA
            ============================================================== */
         const bfCanvas = document.getElementById('cgi-butterfly-canvas');
         const bfCtx = bfCanvas.getContext('2d');
@@ -785,30 +855,19 @@
 
         const CGI_PALETTES = {
             blue: {
-                core: '#ffffff',
-                mid: '#6beeff',
-                edge: '#0066ff',
-                rim: '#b8f7ff',
-                glow: 'rgba(0, 175, 255, 0.95)',
-                ribbonOuter: 'rgba(0, 120, 255,',
-                ribbonInner: 'rgba(130, 235, 255,',
-                backdrop: 'rgba(6, 24, 65,',
+                core: '#ffffff', mid: '#6beeff', edge: '#0066ff', rim: '#b8f7ff',
+                glow: 'rgba(0, 175, 255, 0.95)', ribbonOuter: 'rgba(0, 120, 255,',
+                ribbonInner: 'rgba(130, 235, 255,', backdrop: 'rgba(6, 24, 65,',
                 sparks: ['#ffffff', '#9ef5ff', '#29b6ff']
             },
             pink: {
-                core: '#ffffff',
-                mid: '#ff8cf0',
-                edge: '#c800ff',
-                rim: '#ffd1fa',
-                glow: 'rgba(235, 45, 255, 0.95)',
-                ribbonOuter: 'rgba(205, 20, 245,',
-                ribbonInner: 'rgba(255, 165, 245,',
-                backdrop: 'rgba(55, 8, 68,',
+                core: '#ffffff', mid: '#ff8cf0', edge: '#c800ff', rim: '#ffd1fa',
+                glow: 'rgba(235, 45, 255, 0.95)', ribbonOuter: 'rgba(205, 20, 245,',
+                ribbonInner: 'rgba(255, 165, 245,', backdrop: 'rgba(55, 8, 68,',
                 sparks: ['#ffffff', '#ffb8f6', '#e838ff']
             }
         };
 
-        // Geometri detail sayap Swallowtail / Monarch dalam koordinat lokal 3D (x: depan-belakang, y: rentang sayap)
         const FOREWING_PATH = [
             [7, 1], [15, 9], [19, 21], [15, 31], [8, 34],
             [2, 31], [-2, 25], [-5, 17], [-6, 9], [-2, 1]
@@ -818,28 +877,22 @@
             [-29, 13], [-24, 10], [-21, 5], [-14, 1]
         ];
 
-        // Proyeksi titik sayap 3D ke layar 2D dengan rotasi kepakan (flap), pitch, roll, dan yaw
         function projectPoint3D(lx, ly, side, flapAngle, pitch, roll, yaw) {
-            // 1. Kepakan sayap (rotasi di sekitar sumbu X tubuh)
             const y1 = side * ly * Math.cos(flapAngle);
             const z1 = ly * Math.sin(flapAngle);
             const x1 = lx;
 
-            // 2. Roll tubuh (kemiringan saat berbelok, rotasi sumbu X)
             const y2 = y1 * Math.cos(roll) - z1 * Math.sin(roll);
             const z2 = y1 * Math.sin(roll) + z1 * Math.cos(roll);
             const x2 = x1;
 
-            // 3. Pitch tubuh (sudut pandang 3D miring agar kedua sayap terlihat jelas, rotasi sumbu Y)
             const x3 = x2 * Math.cos(pitch) + z2 * Math.sin(pitch);
             const z3 = -x2 * Math.sin(pitch) + z2 * Math.cos(pitch);
             const y3 = y2;
 
-            // 4. Yaw arah terbang di layar (rotasi sumbu Z)
             const x4 = x3 * Math.cos(yaw) - y3 * Math.sin(yaw);
             const y4 = x3 * Math.sin(yaw) + y3 * Math.cos(yaw);
 
-            // 5. Perspektif kamera
             const focal = 260;
             const persp = focal / (focal - z3);
             return { x: x4 * persp, y: y4 * persp, z: z3 };
@@ -847,8 +900,7 @@
 
         class StarParticle {
             constructor(x, y, palette, burst = false) {
-                this.x = x;
-                this.y = y;
+                this.x = x; this.y = y;
                 const a = Math.random() * Math.PI * 2;
                 const spd = burst ? (0.6 + Math.random() * 2.4) : (0.1 + Math.random() * 0.55);
                 this.vx = Math.cos(a) * spd;
@@ -860,36 +912,24 @@
                 this.phase = Math.random() * 10;
                 this.isCross = Math.random() > 0.78;
             }
-
             update() {
-                this.x += this.vx;
-                this.y += this.vy;
-                this.alpha -= this.decay;
+                this.x += this.vx; this.y += this.vy; this.alpha -= this.decay;
             }
-
             draw(ctx) {
                 if (this.alpha <= 0) return;
                 const twinkle = 0.45 + 0.55 * Math.sin(Date.now() * 0.022 + this.phase);
                 ctx.save();
                 ctx.globalAlpha = Math.max(0, this.alpha * twinkle);
                 ctx.fillStyle = this.color;
-                ctx.shadowBlur = 8;
-                ctx.shadowColor = this.color;
-
+                ctx.shadowBlur = 8; ctx.shadowColor = this.color;
                 if (this.isCross) {
                     const r = this.size * 2.3;
                     ctx.beginPath();
-                    ctx.moveTo(this.x - r, this.y);
-                    ctx.lineTo(this.x + r, this.y);
-                    ctx.moveTo(this.x, this.y - r);
-                    ctx.lineTo(this.x, this.y + r);
-                    ctx.strokeStyle = this.color;
-                    ctx.lineWidth = 0.9;
-                    ctx.stroke();
+                    ctx.moveTo(this.x - r, this.y); ctx.lineTo(this.x + r, this.y);
+                    ctx.moveTo(this.x, this.y - r); ctx.lineTo(this.x, this.y + r);
+                    ctx.strokeStyle = this.color; ctx.lineWidth = 0.9; ctx.stroke();
                 } else {
-                    ctx.beginPath();
-                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                    ctx.fill();
+                    ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
                 }
                 ctx.restore();
             }
@@ -902,17 +942,13 @@
                 this.trail = [];
                 this.reset(true);
             }
-
             reset(initial = false) {
-                const w = bfCanvas.width;
-                const h = bfCanvas.height;
+                const w = bfCanvas.width, h = bfCanvas.height;
                 const fromLeft = Math.random() < 0.5;
-
                 this.x = initial ? (w * (0.15 + Math.random() * 0.7)) : (fromLeft ? -50 : w + 50);
                 this.y = h * (0.22 + Math.random() * 0.58);
                 this.baseVx = fromLeft ? (1.45 + Math.random() * 0.85) : -(1.45 + Math.random() * 0.85);
                 this.baseVy = -0.25 - Math.random() * 0.35;
-
                 this.t = Math.random() * 100;
                 this.freq = 0.024 + Math.random() * 0.012;
                 this.ampY = 1.35 + Math.random() * 0.95;
@@ -921,87 +957,49 @@
                 this.trail = [];
                 this.spawnBurst = 22;
             }
-
             update() {
                 this.t += 1;
                 const vyWave = Math.sin(this.t * this.freq + this.phaseShift) * this.ampY;
                 const vxWave = Math.cos(this.t * this.freq * 0.65 + this.phaseShift) * 0.45;
-
                 this.vx = this.baseVx + vxWave;
                 this.vy = this.baseVy + vyWave;
-                this.x += this.vx;
-                this.y += this.vy;
+                this.x += this.vx; this.y += this.vy;
 
-                // Simpan jejak posisi untuk pita kabut cahaya menyambung
                 this.trail.push({ x: this.x, y: this.y });
                 if (this.trail.length > 42) this.trail.shift();
 
-                // Percikan cahaya awal saat muncul
                 if (this.spawnBurst > 0) {
                     this.spawnBurst--;
-                    for (let i = 0; i < 3; i++) {
-                        stardust.push(new StarParticle(this.x, this.y, this.palette, true));
-                    }
+                    for (let i = 0; i < 3; i++) stardust.push(new StarParticle(this.x, this.y, this.palette, true));
                 }
-
-                // Taburan stardust glitter halus di sepanjang sayap
                 for (let i = 0; i < 2; i++) {
-                    stardust.push(new StarParticle(
-                        this.x + (Math.random() - 0.5) * 18,
-                        this.y + (Math.random() - 0.5) * 18,
-                        this.palette,
-                        false
-                    ));
+                    stardust.push(new StarParticle(this.x + (Math.random() - 0.5) * 18, this.y + (Math.random() - 0.5) * 18, this.palette, false));
                 }
-
                 const pad = 130;
-                if (this.x < -pad || this.x > bfCanvas.width + pad || this.y < -pad || this.y > bfCanvas.height + pad) {
-                    this.reset(false);
-                }
+                if (this.x < -pad || this.x > bfCanvas.width + pad || this.y < -pad || this.y > bfCanvas.height + pad) this.reset(false);
             }
-
             drawTrail(ctx) {
                 if (this.trail.length < 4) return;
                 ctx.save();
                 ctx.globalCompositeOperation = 'lighter';
-                ctx.lineCap = 'round';
-                ctx.lineJoin = 'round';
-
-                // Render pita kabut bercahaya berlapis yang menipis ke belakang
+                ctx.lineCap = 'round'; ctx.lineJoin = 'round';
                 for (let i = 1; i < this.trail.length - 1; i++) {
                     const ratio = i / this.trail.length;
-                    const p0 = this.trail[i - 1];
-                    const p1 = this.trail[i];
-                    const p2 = this.trail[i + 1];
-                    const midX = (p1.x + p2.x) * 0.5;
-                    const midY = (p1.y + p2.y) * 0.5;
-                    const prevMidX = (p0.x + p1.x) * 0.5;
-                    const prevMidY = (p0.y + p1.y) * 0.5;
+                    const p0 = this.trail[i - 1], p1 = this.trail[i], p2 = this.trail[i + 1];
+                    const midX = (p1.x + p2.x) * 0.5, midY = (p1.y + p2.y) * 0.5;
+                    const prevMidX = (p0.x + p1.x) * 0.5, prevMidY = (p0.y + p1.y) * 0.5;
 
-                    // Lapisan kabut luar lebar
-                    ctx.beginPath();
-                    ctx.moveTo(prevMidX, prevMidY);
-                    ctx.quadraticCurveTo(p1.x, p1.y, midX, midY);
-                    ctx.strokeStyle = this.palette.ribbonOuter + (ratio * 0.14) + ')';
-                    ctx.lineWidth = ratio * 22;
-                    ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(prevMidX, prevMidY); ctx.quadraticCurveTo(p1.x, p1.y, midX, midY);
+                    ctx.strokeStyle = this.palette.ribbonOuter + (ratio * 0.14) + ')'; ctx.lineWidth = ratio * 22; ctx.stroke();
 
-                    // Lapisan inti cahaya pita
-                    ctx.beginPath();
-                    ctx.moveTo(prevMidX, prevMidY);
-                    ctx.quadraticCurveTo(p1.x, p1.y, midX, midY);
-                    ctx.strokeStyle = this.palette.ribbonInner + (ratio * 0.28) + ')';
-                    ctx.lineWidth = ratio * 7;
-                    ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(prevMidX, prevMidY); ctx.quadraticCurveTo(p1.x, p1.y, midX, midY);
+                    ctx.strokeStyle = this.palette.ribbonInner + (ratio * 0.28) + ')'; ctx.lineWidth = ratio * 7; ctx.stroke();
                 }
                 ctx.restore();
             }
-
             drawButterfly(ctx) {
                 const yaw = Math.atan2(this.vy, this.vx);
-                // Sudut kepakan 3D (-0.35 rad menutup ke atas, +1.05 rad membuka lebar)
                 const flapAngle = 0.35 + Math.sin(this.t * this.flapFreq) * 0.72;
-                // Kemiringan kamera 3D agar sayap kiri & kanan terlihat berdimensi
                 const pitch = -0.52;
                 const roll = Math.sin(this.t * this.freq + this.phaseShift) * 0.32;
 
@@ -1009,21 +1007,16 @@
                 ctx.translate(this.x, this.y);
                 ctx.scale(this.scale, this.scale);
 
-                // Aura kontras lembut di belakang kupu-kupu agar tetap menyala di background terang/gelap
                 const aura = ctx.createRadialGradient(0, 0, 2, 0, 0, 38);
                 aura.addColorStop(0, this.palette.glow);
                 aura.addColorStop(0.5, this.palette.backdrop + '0.26)');
                 aura.addColorStop(1, 'transparent');
                 ctx.fillStyle = aura;
-                ctx.beginPath();
-                ctx.arc(0, 0, 38, 0, Math.PI * 2);
-                ctx.fill();
+                ctx.beginPath(); ctx.arc(0, 0, 38, 0, Math.PI * 2); ctx.fill();
 
                 ctx.globalCompositeOperation = 'lighter';
-                ctx.shadowBlur = 16;
-                ctx.shadowColor = this.palette.edge;
+                ctx.shadowBlur = 16; ctx.shadowColor = this.palette.edge;
 
-                // Urutkan rendering sayap berdasarkan kedalaman Z
                 const leftSample = projectPoint3D(0, 15, -1, flapAngle, pitch, roll, yaw);
                 const rightSample = projectPoint3D(0, 15, 1, flapAngle, pitch, roll, yaw);
 
@@ -1035,7 +1028,6 @@
                     this.renderWing3D(ctx, -1, flapAngle, pitch, roll, yaw, 1.0);
                 }
 
-                // Gambar tubuh (thorax & abdomen) serta dua antena melengkung dalam 3D
                 const head = projectPoint3D(10, 0, 1, 0, pitch, roll, yaw);
                 const tail = projectPoint3D(-14, 0, 1, 0, pitch, roll, yaw);
                 const antL1 = projectPoint3D(14, 3, -1, 0.2, pitch, roll, yaw);
@@ -1043,28 +1035,16 @@
                 const antR1 = projectPoint3D(14, 3, 1, 0.2, pitch, roll, yaw);
                 const antR2 = projectPoint3D(18, 6, 1, 0.2, pitch, roll, yaw);
 
-                // Antena halus
-                ctx.strokeStyle = this.palette.rim;
-                ctx.lineWidth = 1.1;
+                ctx.strokeStyle = this.palette.rim; ctx.lineWidth = 1.1;
                 ctx.beginPath();
-                ctx.moveTo(head.x, head.y);
-                ctx.quadraticCurveTo(antL1.x, antL1.y, antL2.x, antL2.y);
-                ctx.moveTo(head.x, head.y);
-                ctx.quadraticCurveTo(antR1.x, antR1.y, antR2.x, antR2.y);
+                ctx.moveTo(head.x, head.y); ctx.quadraticCurveTo(antL1.x, antL1.y, antL2.x, antL2.y);
+                ctx.moveTo(head.x, head.y); ctx.quadraticCurveTo(antR1.x, antR1.y, antR2.x, antR2.y);
                 ctx.stroke();
 
-                // Tubuh bercahaya
-                ctx.strokeStyle = this.palette.core;
-                ctx.lineWidth = 3.2;
-                ctx.lineCap = 'round';
-                ctx.beginPath();
-                ctx.moveTo(head.x, head.y);
-                ctx.lineTo(tail.x, tail.y);
-                ctx.stroke();
-
+                ctx.strokeStyle = this.palette.core; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+                ctx.beginPath(); ctx.moveTo(head.x, head.y); ctx.lineTo(tail.x, tail.y); ctx.stroke();
                 ctx.restore();
             }
-
             renderWing3D(ctx, side, flapAngle, pitch, roll, yaw, depthAlpha) {
                 const fwPts = FOREWING_PATH.map(p => projectPoint3D(p[0], p[1], side, flapAngle, pitch, roll, yaw));
                 const hwPts = HINDWING_PATH.map(p => projectPoint3D(p[0], p[1], side, flapAngle, pitch, roll, yaw));
@@ -1075,31 +1055,21 @@
                 grad.addColorStop(0.35, this.palette.mid);
                 grad.addColorStop(1, this.palette.edge);
 
-                // Gambar Hindwing (Sayap Bawah)
                 this.strokeAndFillPolygon(ctx, hwPts, grad, depthAlpha * 0.85);
-                // Gambar Forewing (Sayap Atas)
                 this.strokeAndFillPolygon(ctx, fwPts, grad, depthAlpha);
 
-                // Urat sayap (Wing Veins) untuk detail realistis
-                ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
-                ctx.lineWidth = 0.75;
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)'; ctx.lineWidth = 0.75;
                 ctx.beginPath();
-                ctx.moveTo(fwPts[0].x, fwPts[0].y);
-                ctx.quadraticCurveTo(fwPts[2].x * 0.6, fwPts[2].y * 0.6, fwPts[3].x, fwPts[3].y);
-                ctx.moveTo(fwPts[0].x, fwPts[0].y);
-                ctx.quadraticCurveTo(fwPts[5].x * 0.6, fwPts[5].y * 0.6, fwPts[5].x, fwPts[5].y);
-                ctx.moveTo(hwPts[0].x, hwPts[0].y);
-                ctx.quadraticCurveTo(hwPts[3].x * 0.6, hwPts[3].y * 0.6, hwPts[4].x, hwPts[4].y);
+                ctx.moveTo(fwPts[0].x, fwPts[0].y); ctx.quadraticCurveTo(fwPts[2].x * 0.6, fwPts[2].y * 0.6, fwPts[3].x, fwPts[3].y);
+                ctx.moveTo(fwPts[0].x, fwPts[0].y); ctx.quadraticCurveTo(fwPts[5].x * 0.6, fwPts[5].y * 0.6, fwPts[5].x, fwPts[5].y);
+                ctx.moveTo(hwPts[0].x, hwPts[0].y); ctx.quadraticCurveTo(hwPts[3].x * 0.6, hwPts[3].y * 0.6, hwPts[4].x, hwPts[4].y);
                 ctx.stroke();
             }
-
             strokeAndFillPolygon(ctx, pts, fillGrad, alpha) {
                 ctx.save();
                 ctx.globalAlpha = 0.86 * alpha;
                 ctx.fillStyle = fillGrad;
-                ctx.strokeStyle = this.palette.rim;
-                ctx.lineWidth = 1.2;
-
+                ctx.strokeStyle = this.palette.rim; ctx.lineWidth = 1.2;
                 ctx.beginPath();
                 ctx.moveTo(pts[0].x, pts[0].y);
                 for (let i = 1; i < pts.length; i++) {
@@ -1107,14 +1077,11 @@
                     const yc = (pts[i].y + pts[(i + 1) % pts.length].y) * 0.5;
                     ctx.quadraticCurveTo(pts[i].x, pts[i].y, xc, yc);
                 }
-                ctx.closePath();
-                ctx.fill();
-                ctx.stroke();
+                ctx.closePath(); ctx.fill(); ctx.stroke();
                 ctx.restore();
             }
         }
 
-        // Sepasang kupu-kupu (1 Electric Blue & 1 Neon Pink menari beriringan) + 1 pasangan tambahan
         cgiButterflies.push(new RealCgiButterfly('blue', 0));
         cgiButterflies.push(new RealCgiButterfly('pink', Math.PI * 0.85));
         cgiButterflies.push(new RealCgiButterfly('blue', 2.1));
@@ -1122,20 +1089,12 @@
 
         function animateCgiButterflies() {
             bfCtx.clearRect(0, 0, bfCanvas.width, bfCanvas.height);
-
-            cgiButterflies.forEach(bf => {
-                bf.update();
-                bf.drawTrail(bfCtx);
-            });
-
+            cgiButterflies.forEach(bf => { bf.update(); bf.drawTrail(bfCtx); });
             for (let i = stardust.length - 1; i >= 0; i--) {
-                stardust[i].update();
-                stardust[i].draw(bfCtx);
+                stardust[i].update(); stardust[i].draw(bfCtx);
                 if (stardust[i].alpha <= 0) stardust.splice(i, 1);
             }
-
             cgiButterflies.forEach(bf => bf.drawButterfly(bfCtx));
-
             requestAnimationFrame(animateCgiButterflies);
         }
         animateCgiButterflies();
@@ -1175,25 +1134,18 @@
                 if (this.alpha > 1) this.alpha = 1;
             }
             draw() {
-                const cx = glitterCanvas.width / 2;
-                const cy = glitterCanvas.height / 2;
+                const cx = glitterCanvas.width / 2, cy = glitterCanvas.height / 2;
                 const x = cx + Math.cos(this.angle) * this.radius * 1.15;
                 const y = cy + Math.sin(this.angle) * (this.radius * 0.65) + this.offsetY;
-
                 gCtx.save();
                 gCtx.globalAlpha = this.alpha;
                 if (this.isBokeh) {
                     const grad = gCtx.createRadialGradient(x, y, 0, x, y, this.size * 2.5);
-                    grad.addColorStop(0, this.color);
-                    grad.addColorStop(1, 'transparent');
+                    grad.addColorStop(0, this.color); grad.addColorStop(1, 'transparent');
                     gCtx.fillStyle = grad;
-                    gCtx.beginPath();
-                    gCtx.arc(x, y, this.size * 2.5, 0, Math.PI * 2);
-                    gCtx.fill();
+                    gCtx.beginPath(); gCtx.arc(x, y, this.size * 2.5, 0, Math.PI * 2); gCtx.fill();
                 } else {
-                    gCtx.fillStyle = this.color;
-                    gCtx.shadowBlur = 10;
-                    gCtx.shadowColor = '#ffd700';
+                    gCtx.fillStyle = this.color; gCtx.shadowBlur = 10; gCtx.shadowColor = '#ffd700';
                     gCtx.fillRect(x, y, this.size, this.size);
                 }
                 gCtx.restore();
@@ -1201,7 +1153,6 @@
         }
 
         for (let i = 0; i < 140; i++) gParticles.push(new GlitterParticle());
-
         function animateGlitter() {
             gCtx.clearRect(0, 0, glitterCanvas.width, glitterCanvas.height);
             gParticles.forEach(p => { p.update(); p.draw(); });
@@ -1217,38 +1168,27 @@
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
             let time = 0;
-
-            function resizeSea() {
-                canvas.width = canvas.parentElement.offsetWidth;
-                canvas.height = 200;
-            }
+            function resizeSea() { canvas.width = canvas.parentElement.offsetWidth; canvas.height = 200; }
             window.addEventListener('resize', resizeSea);
             resizeSea();
 
             function drawSea() {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
                 time += 0.025;
-
                 const sunGrad = ctx.createRadialGradient(canvas.width / 2, 30, 5, canvas.width / 2, 30, 180);
-                sunGrad.addColorStop(0, 'rgba(255, 215, 80, 0.35)');
-                sunGrad.addColorStop(1, 'transparent');
-                ctx.fillStyle = sunGrad;
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                sunGrad.addColorStop(0, 'rgba(255, 215, 80, 0.35)'); sunGrad.addColorStop(1, 'transparent');
+                ctx.fillStyle = sunGrad; ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-                const rows = 14;
-                const cols = Math.floor(canvas.width / 14);
+                const rows = 14, cols = Math.floor(canvas.width / 14);
                 for (let r = 0; r < rows; r++) {
-                    const depth = r / rows;
-                    const baseY = 75 + depth * 115;
+                    const depth = r / rows, baseY = 75 + depth * 115;
                     for (let c = 0; c < cols; c++) {
                         const x = (c / cols) * canvas.width + (r % 2) * 7;
                         const wave1 = Math.sin(c * 0.14 + time + r * 0.45) * (10 + depth * 12);
                         const wave2 = Math.cos(c * 0.08 - time * 0.8 + r) * 6;
                         const y = baseY + wave1 + wave2;
-
                         const size = (1 + depth * 2.4) * (0.7 + 0.5 * Math.sin(time * 2 + c + r));
-                        ctx.beginPath();
-                        ctx.arc(x, y, Math.max(0.6, size), 0, Math.PI * 2);
+                        ctx.beginPath(); ctx.arc(x, y, Math.max(0.6, size), 0, Math.PI * 2);
                         ctx.fillStyle = depth > 0.75 ? 'rgba(255, 240, 170, 0.85)' : 'rgba(212, 175, 55, 0.65)';
                         ctx.fill();
                     }
@@ -1264,85 +1204,48 @@
            4. COUNTDOWN TIMER INTERAKTIF (GESER / ROTASI BERURUTAN)
            ============================================================== */
         const gridTrack = document.getElementById('countdown-grid-track');
-        let startX = 0;
-        let currentTranslate = 0;
-        let isDragging = false;
+        let startX = 0, currentTranslate = 0, isDragging = false;
 
-        gridTrack.addEventListener('pointerdown', (e) => {
-            isDragging = true;
-            startX = e.clientX;
-            gridTrack.style.transition = 'none';
-        });
-
-        window.addEventListener('pointermove', (e) => {
-            if (!isDragging) return;
-            currentTranslate = e.clientX - startX;
-            gridTrack.style.transform = `translateX(${currentTranslate}px)`;
-        });
-
+        gridTrack.addEventListener('pointerdown', (e) => { isDragging = true; startX = e.clientX; gridTrack.style.transition = 'none'; });
+        window.addEventListener('pointermove', (e) => { if (!isDragging) return; currentTranslate = e.clientX - startX; gridTrack.style.transform = `translateX(${currentTranslate}px)`; });
         window.addEventListener('pointerup', () => {
             if (!isDragging) return;
             isDragging = false;
             gridTrack.style.transition = 'transform 0.4s cubic-bezier(0.25, 1, 0.5, 1)';
-
-            if (currentTranslate < -60) {
-                gridTrack.appendChild(gridTrack.firstElementChild);
-            } else if (currentTranslate > 60) {
-                gridTrack.insertBefore(gridTrack.lastElementChild, gridTrack.firstElementChild);
-            }
-
-            currentTranslate = 0;
-            gridTrack.style.transform = 'translateX(0px)';
+            if (currentTranslate < -60) gridTrack.appendChild(gridTrack.firstElementChild);
+            else if (currentTranslate > 60) gridTrack.insertBefore(gridTrack.lastElementChild, gridTrack.firstElementChild);
+            currentTranslate = 0; gridTrack.style.transform = 'translateX(0px)';
         });
 
         /* ==============================================================
            5. SCROLL REVEAL ANTAR HALAMAN
            ============================================================== */
         const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
         }, { threshold: 0.12 });
-
         document.querySelectorAll('.page-section').forEach(section => observer.observe(section));
 
         /* ==============================================================
            6. BUKA UNDANGAN, MUSIK, NAMA TAMU, COUNTDOWN, RSVP & UCAPAN
            ============================================================== */
         function openInvitation() {
-            const cover = document.getElementById('cover');
-            cover.classList.add('hide');
-
+            document.getElementById('cover').classList.add('hide');
             const music = document.getElementById('bg-music');
             const btn = document.getElementById('music-control');
-            if (music) {
-                music.play().then(() => {
-                    btn.classList.add('playing');
-                }).catch(() => {});
-            }
+            if (music) music.play().then(() => btn.classList.add('playing')).catch(() => {});
         }
 
         function toggleMusic() {
             const music = document.getElementById('bg-music');
             const btn = document.getElementById('music-control');
-            if (music.paused) {
-                music.play();
-                btn.classList.add('playing');
-            } else {
-                music.pause();
-                btn.classList.remove('playing');
-            }
+            if (music.paused) { music.play(); btn.classList.add('playing'); }
+            else { music.pause(); btn.classList.remove('playing'); }
         }
 
         const urlParams = new URLSearchParams(window.location.search);
         const guestName = urlParams.get('to');
-        if (guestName) {
-            document.getElementById('guest-name').innerText = guestName;
-        }
+        if (guestName) document.getElementById('guest-name').innerText = guestName;
 
-        const targetDate = new Date("2026-12-31T08:00:00").getTime();
         setInterval(() => {
             const distance = targetDate - new Date().getTime();
             if (distance > 0) {
@@ -1350,14 +1253,17 @@
                 document.getElementById('hours').innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
                 document.getElementById('minutes').innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
                 document.getElementById('seconds').innerText = Math.floor((distance % (1000 * 60)) / 1000);
+            } else {
+                document.getElementById('days').innerText = '0';
+                document.getElementById('hours').innerText = '0';
+                document.getElementById('minutes').innerText = '0';
+                document.getElementById('seconds').innerText = '0';
             }
         }, 1000);
 
         function copyRek() {
             const rek = document.getElementById('rek-num').innerText;
-            navigator.clipboard.writeText(rek).then(() => {
-                alert('Nomor rekening berhasil disalin: ' + rek);
-            });
+            navigator.clipboard.writeText(rek).then(() => alert('Nomor rekening berhasil disalin: ' + rek));
         }
 
         function sendRSVP() {
@@ -1365,9 +1271,7 @@
             if (name) {
                 alert('Terima kasih ' + name + ', konfirmasi kehadiran Anda telah dicatat.');
                 document.getElementById('rsvp-name').value = '';
-            } else {
-                alert('Silakan masukkan nama Anda terlebih dahulu.');
-            }
+            } else alert('Silakan masukkan nama Anda terlebih dahulu.');
         }
 
         function postWish() {
@@ -1381,9 +1285,7 @@
                 container.prepend(newComment);
                 document.getElementById('wish-name').value = '';
                 document.getElementById('wish-text').value = '';
-            } else {
-                alert('Mohon isi nama dan pesan ucapan Anda.');
-            }
+            } else alert('Mohon isi nama dan pesan ucapan Anda.');
         }
     </script>
 </body>
