@@ -22,7 +22,7 @@
   "location": {
     "venueName": "Kediaman Mempelai Wanita",
     "address": "Bina Bumi RT. 01/01, Kec. Meraksa Aji, Kab. Tulang Bawang, Lampung",
-    "mapsUrl": "https://maps.google.com/?q=Bina+Bumi+Meraksa+Aji+Tulang+Bawang",
+    "mapsUrl": "https://maps.app.goo.gl/X3w55b6XmMHUQqBY6?g_st=aw",
     "dresscode": "Nuansa Burgundy / Cream / Putih.",
     "parkingNote": "Tersedia area parkir di sekitar lokasi acara."
   },
@@ -45,8 +45,8 @@
     "groom": "pria.jpg",
     "bride": "wanita.jpg",
     "gallery1": "galeri1.jpg",
-    "gallery2": "galeri2.jpg",
-    "gallery3": "galeri3.jpg",
-    "gallery4": "galeri4.jpg"
+    "gallery2": "cover.jpg",
+    "gallery3": "pria.jpg",
+    "gallery4": "wanita.jpg"
   }
 }
