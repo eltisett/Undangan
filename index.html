@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Wedding of [Nama Pria] & [Nama Wanita]</title>
+    <title>The Wedding of Jainuri & Ismi</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -136,7 +136,7 @@
             top: 0; left: 0; width: 100%; height: 100vh;
             background-color: var(--burgundy-dark);
             background-image: radial-gradient(circle at center, rgba(88, 17, 33, 0.85), rgba(20, 2, 6, 0.96)),
-                              url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80');
+                              url('cover.jpg');
             background-position: center;
             background-size: cover;
             color: var(--white);
@@ -523,9 +523,8 @@
         <div class="light-orb orb-3"></div>
     </div>
 
-    <audio id="bg-music" loop>
-        <source id="music-source" src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3" type="audio/mpeg">
-    </audio>
+    <!-- AUDIO LANGSUNG MENGARAH KE musik.mp3 -->
+    <audio id="bg-music" src="musik.mp3" loop preload="auto"></audio>
 
     <div id="music-control" onclick="toggleMusic()" title="Putar / Hentikan Musik">
         <i class="fa-solid fa-compact-disc fa-lg"></i>
@@ -545,8 +544,8 @@
 
         <div class="cover-card">
             <p class="cinzel-sub">The Wedding Of</p>
-            <h1 class="script-title shimmer-gold" id="cover-couple-names">[Nama Pria] &amp; [Nama Wanita]</h1>
-            <p id="cover-event-date" style="font-size: 0.95rem; letter-spacing: 2px; color: var(--gold-bright); position: relative; z-index: 4;">[Hari, Tanggal Bulan Tahun]</p>
+            <h1 class="script-title shimmer-gold" id="cover-couple-names">Jainuri &amp; Ismi</h1>
+            <p id="cover-event-date" style="font-size: 0.95rem; letter-spacing: 2px; color: var(--gold-bright); position: relative; z-index: 4;">Ahad, 10 Januari 2027</p>
 
             <div class="guest-box">
                 <p style="font-size: 0.8rem; opacity: 0.85;">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
@@ -585,17 +584,17 @@
 
             <div class="grid-2-col">
                 <div class="card-luxury">
-                    <img id="photo-groom" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80" alt="Mempelai Pria" class="circle-photo">
-                    <h3 class="profile-name" id="groom-full">[Nama Lengkap Pria]</h3>
-                    <p id="groom-order" style="font-size: 0.85rem; color: var(--burgundy); font-weight: 600; margin-bottom: 8px;">Putra Pertama dari:</p>
-                    <p style="font-size: 0.92rem;">Bapak <span id="groom-father">[Nama Ayah Pria]</span><br>&amp; Ibu <span id="groom-mother">[Nama Ibu Pria]</span></p>
+                    <img id="photo-groom" src="pria.jpg" alt="Mempelai Pria" class="circle-photo">
+                    <h3 class="profile-name" id="groom-full">Jainuri</h3>
+                    <p id="groom-order" style="font-size: 0.85rem; color: var(--burgundy); font-weight: 600; margin-bottom: 8px;">Putra Ketiga dari:</p>
+                    <p style="font-size: 0.92rem;">Bapak <span id="groom-father">Muhajir</span><br>&amp; Ibu <span id="groom-mother">Sartinah (RT. 06/RW. 25, Kalirejo, Kab. Lampung Tengah, Lampung)</span></p>
                 </div>
 
                 <div class="card-luxury">
-                    <img id="photo-bride" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Mempelai Wanita" class="circle-photo">
-                    <h3 class="profile-name" id="bride-full">[Nama Lengkap Wanita]</h3>
-                    <p id="bride-order" style="font-size: 0.85rem; color: var(--burgundy); font-weight: 600; margin-bottom: 8px;">Putri Kedua dari:</p>
-                    <p style="font-size: 0.92rem;">Bapak <span id="bride-father">[Nama Ayah Wanita]</span><br>&amp; Ibu <span id="bride-mother">[Nama Ibu Wanita]</span></p>
+                    <img id="photo-bride" src="wanita.jpg" alt="Mempelai Wanita" class="circle-photo">
+                    <h3 class="profile-name" id="bride-full">Ismi Khaqiqotun Nisa</h3>
+                    <p id="bride-order" style="font-size: 0.85rem; color: var(--burgundy); font-weight: 600; margin-bottom: 8px;">Putri Ketiga dari:</p>
+                    <p style="font-size: 0.92rem;">Bapak <span id="bride-father">Muhdir Nawawi</span><br>&amp; Ibu <span id="bride-mother">Mustikah (Bina Bumi RT. 01/01, Meraksa Aji, Kab. Tulang Bawang)</span></p>
                 </div>
             </div>
         </section>
@@ -608,14 +607,14 @@
             <div class="grid-2-col">
                 <div class="card-luxury" style="background: rgba(255,255,255,0.05); color: var(--cream); border-color: var(--gold);">
                     <h3 style="color: var(--gold-bright); font-family: 'Cinzel', serif; font-size: 1.25rem; margin-bottom: 10px;">Akad Nikah</h3>
-                    <p id="akad-date" style="font-weight: 600; font-size: 1rem;">[Hari, Tanggal Bulan Tahun]</p>
+                    <p id="akad-date" style="font-weight: 600; font-size: 1rem;">Ahad, 10 Januari 2027</p>
                     <p id="akad-time" style="font-size: 0.92rem; margin-top: 6px; color: #ffd700;">Pukul 08.00 WIB s.d. Selesai</p>
                 </div>
 
                 <div class="card-luxury" style="background: rgba(255,255,255,0.05); color: var(--cream); border-color: var(--gold);">
                     <h3 style="color: var(--gold-bright); font-family: 'Cinzel', serif; font-size: 1.25rem; margin-bottom: 10px;">Resepsi Pernikahan</h3>
-                    <p id="resepsi-date" style="font-weight: 600; font-size: 1rem;">[Hari, Tanggal Bulan Tahun]</p>
-                    <p id="resepsi-time" style="font-size: 0.92rem; margin-top: 6px; color: #ffd700;">Pukul 11.00 - 14.00 WIB</p>
+                    <p id="resepsi-date" style="font-weight: 600; font-size: 1rem;">Ahad, 10 Januari 2027</p>
+                    <p id="resepsi-time" style="font-size: 0.92rem; margin-top: 6px; color: #ffd700;">Pukul 11.00 WIB s.d. Selesai</p>
                 </div>
             </div>
 
@@ -635,17 +634,17 @@
             <h2 class="section-heading shimmer-gold">Lokasi &amp; Panduan</h2>
             <div class="divider-ornament">✦ ❦ ✦</div>
             <div class="card-luxury" style="max-width: 720px; margin: 0 auto;">
-                <h3 id="venue-name" style="color: var(--burgundy); font-family: 'Cinzel', serif; font-size: 1.25rem; margin-bottom: 8px;">[Nama Gedung / Masjid]</h3>
-                <p id="venue-address" style="font-size: 0.95rem; margin-bottom: 20px;">[Alamat Lengkap Lokasi Acara, Kota]</p>
+                <h3 id="venue-name" style="color: var(--burgundy); font-family: 'Cinzel', serif; font-size: 1.25rem; margin-bottom: 8px;">Kediaman Mempelai Wanita</h3>
+                <p id="venue-address" style="font-size: 0.95rem; margin-bottom: 20px;">Bina Bumi RT. 01/01, Kec. Meraksa Aji, Kab. Tulang Bawang, Lampung</p>
 
-                <a id="venue-maps" href="https://maps.google.com" target="_blank" class="btn-gold" style="margin-bottom: 22px;">
+                <a id="venue-maps" href="https://maps.google.com/?q=Bina+Bumi+Meraksa+Aji+Tulang+Bawang" target="_blank" class="btn-gold" style="margin-bottom: 22px;">
                     <i class="fa-solid fa-map-location-dot"></i> Buka Google Maps
                 </a>
 
                 <div style="text-align: left; font-size: 0.88rem; background: rgba(212,175,55,0.12); padding: 15px 18px; border-radius: 10px; border: 1px dashed var(--gold);">
                     <p style="color: var(--burgundy); font-weight: 700;">Panduan &amp; Informasi Tamu:</p>
                     <p style="margin-top: 6px;">• <strong>Dresscode:</strong> <span id="venue-dresscode">Nuansa Burgundy / Cream / Putih.</span></p>
-                    <p style="margin-top: 4px;">• <span id="venue-parking">Tersedia area parkir luas di halaman utama lokasi acara.</span></p>
+                    <p style="margin-top: 4px;">• <span id="venue-parking">Tersedia area parkir di sekitar lokasi acara.</span></p>
                 </div>
             </div>
         </section>
@@ -656,15 +655,15 @@
             <div class="divider-ornament">✦ ❦ ✦</div>
             <div class="timeline">
                 <div class="timeline-item">
-                    <p id="story-1-title" style="font-size: 0.85rem; color: var(--gold-bright); font-weight: 700;">[Tahun / Bulan Awal Kenal]</p>
-                    <p id="story-1-text" style="font-size: 0.9rem; margin-top: 5px; line-height: 1.6;">Pertama kali bertemu di [Lokasi Pertemuan], berawal dari perkenalan sederhana hingga tumbuh rasa saling menghargai.</p>
+                    <p id="story-1-title" style="font-size: 0.85rem; color: var(--gold-bright); font-weight: 700;">Awal Pertemuan</p>
+                    <p id="story-1-text" style="font-size: 0.9rem; margin-top: 5px; line-height: 1.6;">Berawal dari perkenalan sederhana hingga tumbuh rasa saling menghargai dan keyakinan untuk melangkah bersama.</p>
                 </div>
                 <div class="timeline-item">
-                    <p id="story-2-title" style="font-size: 0.85rem; color: var(--gold-bright); font-weight: 700;">[Tahun Lamaran / Khitbah]</p>
-                    <p id="story-2-text" style="font-size: 0.9rem; margin-top: 5px; line-height: 1.6;">Dengan niat tulus dan restu kedua orang tua, kami melangkah ke jenjang khitbah sebagai tanda keseriusan.</p>
+                    <p id="story-2-title" style="font-size: 0.85rem; color: var(--gold-bright); font-weight: 700;">Khitbah / Lamaran</p>
+                    <p id="story-2-text" style="font-size: 0.9rem; margin-top: 5px; line-height: 1.6;">Dengan niat tulus dan restu kedua orang tua, kami mengikat komitmen menuju jenjang pernikahan.</p>
                 </div>
                 <div class="timeline-item">
-                    <p id="story-3-title" style="font-size: 0.85rem; color: var(--gold-bright); font-weight: 700;">[Hari Pernikahan]</p>
+                    <p id="story-3-title" style="font-size: 0.85rem; color: var(--gold-bright); font-weight: 700;">Ahad, 10 Januari 2027</p>
                     <p id="story-3-text" style="font-size: 0.9rem; margin-top: 5px; line-height: 1.6;">Insya Allah hari ini kami mengikat janji suci pernikahan untuk membangun keluarga sakinah, mawaddah, warahmah.</p>
                 </div>
             </div>
@@ -675,10 +674,10 @@
             <h2 class="section-heading shimmer-gold">Galeri Momen</h2>
             <div class="divider-ornament">✦ ❦ ✦</div>
             <div class="gallery-grid">
-                <div class="gallery-item"><img id="photo-gallery-1" src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=500&q=80" alt="Galeri 1"></div>
-                <div class="gallery-item"><img id="photo-gallery-2" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=500&q=80" alt="Galeri 2"></div>
-                <div class="gallery-item"><img id="photo-gallery-3" src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=500&q=80" alt="Galeri 3"></div>
-                <div class="gallery-item"><img id="photo-gallery-4" src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=500&q=80" alt="Galeri 4"></div>
+                <div class="gallery-item"><img id="photo-gallery-1" src="galeri1.jpg" alt="Galeri 1"></div>
+                <div class="gallery-item"><img id="photo-gallery-2" src="cover.jpg" alt="Galeri 2"></div>
+                <div class="gallery-item"><img id="photo-gallery-3" src="pria.jpg" alt="Galeri 3"></div>
+                <div class="gallery-item"><img id="photo-gallery-4" src="wanita.jpg" alt="Galeri 4"></div>
             </div>
         </section>
 
@@ -703,8 +702,8 @@
                     <p style="font-size: 0.86rem; margin-bottom: 15px; line-height: 1.5;">Doa restu Anda adalah karunia terindah bagi kami. Namun jika memberi adalah ungkapan tanda kasih, dapat melalui rekening berikut:</p>
 
                     <div style="background: rgba(212,175,55,0.12); border: 1px solid var(--gold); padding: 14px; border-radius: 10px;">
-                        <p style="font-size: 0.9rem; font-weight: 700; color: var(--burgundy);"><span id="bank-name">BCA</span> - <span id="rek-num">[Nomor Rekening]</span></p>
-                        <p style="font-size: 0.85rem; margin: 4px 0 10px 0;">a.n. <span id="rek-holder">[Nama Pemilik Rekening]</span></p>
+                        <p style="font-size: 0.9rem; font-weight: 700; color: var(--burgundy);"><span id="bank-name">BRI</span> - <span id="rek-num">-</span></p>
+                        <p style="font-size: 0.85rem; margin: 4px 0 10px 0;">a.n. <span id="rek-holder">Jainuri / Ismi Khaqiqotun Nisa</span></p>
                         <button class="btn-gold" style="padding: 8px 18px; font-size: 0.78rem;" onclick="copyRek()">
                             <i class="fa-regular fa-copy"></i> Salin No. Rekening
                         </button>
@@ -736,7 +735,7 @@
                     Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.
                 </p>
                 <p style="font-family: 'Cinzel', serif; font-weight: 700; color: var(--gold-bright); margin-top: 15px;">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
-                <p class="script-title shimmer-gold" id="footer-couple-names" style="font-size: 2.8rem; margin-top: 15px;">[Nama Pria] &amp; [Nama Wanita]</p>
+                <p class="script-title shimmer-gold" id="footer-couple-names" style="font-size: 2.8rem; margin-top: 15px;">Jainuri &amp; Ismi</p>
             </div>
             <canvas class="gold-sea-canvas" id="sea-canvas-2"></canvas>
         </section>
@@ -747,10 +746,41 @@
     </div>
 
     <script>
-        let targetDate = new Date("2026-12-31T08:00:00").getTime();
+        let targetDate = new Date("2027-01-10T08:00:00").getTime();
+        let userPausedMusic = false;
 
         /* ==============================================================
-           0. MUAT DATA & FOTO OTOMATIS DARI data.json
+           0. SISTEM SMART AUTOPLAY MUSIK (OTOMATIS + SENTUHAN PERTAMA)
+           ============================================================== */
+        function tryPlayMusic() {
+            if (userPausedMusic) return;
+            const music = document.getElementById('bg-music');
+            const btn = document.getElementById('music-control');
+            if (!music) return;
+
+            music.play().then(() => {
+                btn.classList.add('playing');
+                removeAutoplayListeners();
+            }).catch(() => {
+                // Menunggu sentuhan pertama di layar jika browser memblokir autoplay awal
+            });
+        }
+
+        function removeAutoplayListeners() {
+            ['click', 'touchstart', 'keydown'].forEach(evt => {
+                document.removeEventListener(evt, tryPlayMusic);
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', tryPlayMusic);
+        window.addEventListener('load', tryPlayMusic);
+
+        ['click', 'touchstart', 'keydown'].forEach(evt => {
+            document.addEventListener(evt, tryPlayMusic, { passive: true });
+        });
+
+        /* ==============================================================
+           1. MUAT DATA & FOTO OTOMATIS DARI data.json
            ============================================================== */
         async function loadWeddingData() {
             try {
@@ -810,12 +840,15 @@
                     document.getElementById('rek-holder').textContent = data.gift.accountHolder;
                 }
 
-                if (data.musicUrl) {
+                if (data.musicUrl && !data.musicUrl.includes('bensound.com')) {
                     const audioEl = document.getElementById('bg-music');
-                    const srcEl = document.getElementById('music-source');
-                    if (srcEl.src !== data.musicUrl) {
-                        srcEl.src = data.musicUrl;
-                        audioEl.load();
+                    const currentAttr = audioEl.getAttribute('src') || '';
+                    if (currentAttr !== data.musicUrl) {
+                        const wasPlaying = !audioEl.paused;
+                        audioEl.src = data.musicUrl;
+                        if (wasPlaying || document.getElementById('cover').classList.contains('hide')) {
+                            tryPlayMusic();
+                        }
                     }
                 }
 
@@ -838,7 +871,7 @@
         loadWeddingData();
 
         /* ==============================================================
-           1. ENGINE KUPU-KUPU 3D CGI BIRU & PINK BERCAHAYA
+           2. ENGINE KUPU-KUPU 3D CGI BIRU & PINK BERCAHAYA
            ============================================================== */
         const bfCanvas = document.getElementById('cgi-butterfly-canvas');
         const bfCtx = bfCanvas.getContext('2d');
@@ -1100,7 +1133,7 @@
         animateCgiButterflies();
 
         /* ==============================================================
-           2. ANIMASI PUSARAN GLITTER DI COVER
+           3. ANIMASI PUSARAN GLITTER DI COVER
            ============================================================== */
         const glitterCanvas = document.getElementById('cover-glitter-canvas');
         const gCtx = glitterCanvas.getContext('2d');
@@ -1161,7 +1194,7 @@
         animateGlitter();
 
         /* ==============================================================
-           3. ANIMASI GELOMBANG PARTIKEL DEBU EMAS (GOLD SEA)
+           4. ANIMASI GELOMBANG PARTIKEL DEBU EMAS (GOLD SEA)
            ============================================================== */
         function initGoldSea(canvasId) {
             const canvas = document.getElementById(canvasId);
@@ -1201,7 +1234,7 @@
         initGoldSea('sea-canvas-2');
 
         /* ==============================================================
-           4. COUNTDOWN TIMER INTERAKTIF (GESER / ROTASI BERURUTAN)
+           5. COUNTDOWN TIMER INTERAKTIF (GESER / ROTASI BERURUTAN)
            ============================================================== */
         const gridTrack = document.getElementById('countdown-grid-track');
         let startX = 0, currentTranslate = 0, isDragging = false;
@@ -1218,7 +1251,7 @@
         });
 
         /* ==============================================================
-           5. SCROLL REVEAL ANTAR HALAMAN
+           6. SCROLL REVEAL ANTAR HALAMAN
            ============================================================== */
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
@@ -1226,20 +1259,25 @@
         document.querySelectorAll('.page-section').forEach(section => observer.observe(section));
 
         /* ==============================================================
-           6. BUKA UNDANGAN, MUSIK, NAMA TAMU, COUNTDOWN, RSVP & UCAPAN
+           7. BUKA UNDANGAN, MUSIK, NAMA TAMU, COUNTDOWN, RSVP & UCAPAN
            ============================================================== */
         function openInvitation() {
             document.getElementById('cover').classList.add('hide');
-            const music = document.getElementById('bg-music');
-            const btn = document.getElementById('music-control');
-            if (music) music.play().then(() => btn.classList.add('playing')).catch(() => {});
+            userPausedMusic = false;
+            tryPlayMusic();
         }
 
         function toggleMusic() {
             const music = document.getElementById('bg-music');
             const btn = document.getElementById('music-control');
-            if (music.paused) { music.play(); btn.classList.add('playing'); }
-            else { music.pause(); btn.classList.remove('playing'); }
+            if (music.paused) {
+                userPausedMusic = false;
+                music.play().then(() => btn.classList.add('playing')).catch(() => {});
+            } else {
+                userPausedMusic = true;
+                music.pause();
+                btn.classList.remove('playing');
+            }
         }
 
         const urlParams = new URLSearchParams(window.location.search);
